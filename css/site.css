@@ -2612,6 +2612,12 @@ body.is-gunite .stage__content {
   height: 165px;
 }
 
+.about-emblems__img--bbb {
+  margin-top: 13px;
+  width: 155px;
+  height: 155px;
+}
+
 .about-card__cta {
   display: flex;
   flex-direction: column;

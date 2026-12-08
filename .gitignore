@@ -1,3 +1,4 @@
 
 # Playwright/Chromium downloads
 .tools/browser/
+.aider*

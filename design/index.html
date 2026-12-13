@@ -19,7 +19,7 @@
       name="description"
       content="Sketch a custom pool for your St. Louis-area backyard, then send your concept to Hogan Pools for a consultation and quote."
     />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content="noindex,follow" />
     <link rel="canonical" href="https://www.hoganpools.com/design/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hogan Pools" />
@@ -30,6 +30,9 @@
     />
     <meta property="og:url" content="https://www.hoganpools.com/design/" />
     <meta property="og:image" content="https://www.hoganpools.com/assets/hero/hero-hero_first_frame-jpg-1440.webp" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="810" />
+    <meta property="og:image:alt" content="Custom gunite swimming pool built by Hogan Pools in the St. Louis, Missouri area" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pool Design Tool | St. Louis Custom Pools | Hogan Pools" />
     <meta
@@ -47,9 +50,7 @@
             "url": "https://www.hoganpools.com/design/",
             "description": "Sketch a custom pool for your St. Louis-area backyard, then send your concept to Hogan Pools for a consultation and quote.",
             "isPartOf": {
-              "@type": "WebSite",
-              "name": "Hogan Pools",
-              "url": "https://www.hoganpools.com/"
+              "@id": "https://www.hoganpools.com/#website"
             }
           },
           {
@@ -75,7 +76,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="stylesheet" href="/css/site.css?v=45" />
+    <link rel="stylesheet" href="/css/site.css?v=46" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -85,8 +86,7 @@
         srcset="/assets/img-webp/img-bg-poster-full-jpg-1440.webp 1440w"
         sizes="100vw"
         fetchpriority="high"
-        alt=""
-      />
+        alt="" width="1440" height="810" />
       <!-- No autoplay/preload here: background-video.js starts it once the page has loaded. -->
       <video
         class="bg__video"
@@ -139,8 +139,7 @@
                   src="/assets/img-webp/contact.webp"
                   alt="Hogan Pools phone number"
                   loading="eager"
-                  decoding="async"
-                />
+                  decoding="async" width="160" height="28" />
               </span>
               <button
                 class="topbar__icon topbar__icon--phone"
@@ -165,8 +164,7 @@
                       src="/assets/img-webp/contact2.webp"
                       alt="Hogan Pools phone number"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" width="130" height="25" />
                   </a>
                 </div>
               </div>
@@ -186,7 +184,7 @@
 
         <div class="navwrap">
           <a class="brand" href="/" aria-label="Hogan Pools">
-            <img src="/assets/img-webp/logo.webp" alt="Hogan Pools logo" class="brand__logo" />
+            <img src="/assets/img-webp/logo.webp" alt="Hogan Pools logo" class="brand__logo" width="300" height="240" />
           </a>
 
           <button
@@ -201,6 +199,7 @@
           <nav id="site-nav" class="nav" aria-label="Primary">
             <a href="/">Home</a>
             <a href="/our-process/">Our Process</a>
+            <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
             <!-- Design nav link hidden for now. Restore when the Design page returns. -->
             <!-- <a href="/design/" aria-current="page">Design</a> -->
@@ -358,7 +357,9 @@
     <footer class="site-footer">
       <div class="footer__grid">
         <div class="footer__tagline">Your ideas. Our expertise. A pool built to last.</div>
-        <div class="footer__contact">
+        <address class="footer__address">325 Brightfield Trail, Ballwin, MO 63021</address>
+
+                <div class="footer__contact">
           <a
             href="#"
             data-obf-tel="dGVsOisxNjM2NzQ0MzI0Mg=="
@@ -371,8 +372,7 @@
               src="/assets/img-webp/contact.webp"
               alt="Hogan Pools phone number"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" width="160" height="28" />
           </a>
           <a href="mailto:anthony@hoganpools.com">anthony@hoganpools.com</a>
         </div>
@@ -380,11 +380,11 @@
       <div class="footer__copyright">
         © 2026 Hogan Pools &nbsp;·&nbsp;
         <a class="footer__link footer__privacy" href="/privacy-policy/"> Privacy Policy </a>
-        <time datetime="2026-12-07"> &nbsp;·&nbsp; Last updated December 7, 2026</time>
+        <time datetime="2026-12-13"> &nbsp;·&nbsp; Last updated December 13, 2026</time>
       </div>
     </footer>
 
-    <script type="module" src="/js/static-page.js?v=10"></script>
+    <script type="module" src="/js/static-page.js?v=11"></script>
     <script type="module" src="/js/design-tool.js"></script>
   </body>
 </html>

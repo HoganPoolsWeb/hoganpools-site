@@ -30,6 +30,9 @@
     />
     <meta property="og:url" content="https://www.hoganpools.com/about-us/" />
     <meta property="og:image" content="https://www.hoganpools.com/assets/hero/hero-hero_first_frame-jpg-1440.webp" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="810" />
+    <meta property="og:image:alt" content="Custom gunite swimming pool built by Hogan Pools in the St. Louis, Missouri area" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="About Hogan Pools | St. Louis Pool Builder" />
     <meta
@@ -47,16 +50,14 @@
             "url": "https://www.hoganpools.com/about-us/",
             "description": "Learn about Hogan Pools and our three generations of custom pool craftsmanship in the St. Louis area.",
             "about": {
-              "@id": "https://www.hoganpools.com/about-us/anthony-george/#person"
+              "@id": "https://www.hoganpools.com/#anthony-george"
             },
             "isPartOf": {
-              "@type": "WebSite",
-              "name": "Hogan Pools",
-              "url": "https://www.hoganpools.com/"
+              "@id": "https://www.hoganpools.com/#website"
             }
           },
           {
-            "@type": "Organization",
+            "@type": ["Organization", "HomeAndConstructionBusiness"],
             "@id": "https://www.hoganpools.com/#organization",
             "name": "Hogan Pools",
             "url": "https://www.hoganpools.com/",
@@ -64,11 +65,11 @@
             "telephone": "+1-636-744-3242",
             "email": "anthony@hoganpools.com",
             "founder": {
-              "@id": "https://www.hoganpools.com/about-us/anthony-george/#person"
+              "@id": "https://www.hoganpools.com/#anthony-george"
             },
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "325 Brightfield Drive",
+              "streetAddress": "325 Brightfield Trail",
               "addressLocality": "Ballwin",
               "addressRegion": "MO",
               "postalCode": "63021",
@@ -77,20 +78,19 @@
           },
           {
             "@type": "Person",
-            "@id": "https://www.hoganpools.com/about-us/anthony-george/#person",
+            "@id": "https://www.hoganpools.com/#anthony-george",
             "name": "Anthony George",
             "jobTitle": "Founder and Owner",
-            "url": "https://www.hoganpools.com/about-us/anthony-george/",
+            "url": "https://www.hoganpools.com/about-us/",
             "worksFor": {
-              "@type": "Organization",
-              "@id": "https://www.hoganpools.com/#organization",
-              "name": "Hogan Pools"
+              "@id": "https://www.hoganpools.com/#organization"
             },
             "knowsAbout": [
               "Custom gunite pool construction",
               "Pool design",
               "Pool excavation",
               "Pool finishes",
+              "Pool replastering",
               "Outdoor living design"
             ],
             "hasOccupation": {
@@ -100,6 +100,7 @@
           },
           {
             "@type": "WebSite",
+            "@id": "https://www.hoganpools.com/#website",
             "name": "Hogan Pools",
             "url": "https://www.hoganpools.com/"
           },
@@ -126,7 +127,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="stylesheet" href="/css/site.css?v=45" />
+    <link rel="stylesheet" href="/css/site.css?v=46" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -136,8 +137,7 @@
         srcset="/assets/img-webp/img-bg-poster-full-jpg-1440.webp 1440w"
         sizes="100vw"
         fetchpriority="high"
-        alt=""
-      />
+        alt="" width="1440" height="810" />
       <!-- No autoplay/preload here: background-video.js starts it once the page has loaded. -->
       <video
         class="bg__video"
@@ -190,8 +190,7 @@
                   src="/assets/img-webp/contact.webp"
                   alt="Hogan Pools phone number"
                   loading="eager"
-                  decoding="async"
-                />
+                  decoding="async" width="160" height="28" />
               </span>
               <button
                 class="topbar__icon topbar__icon--phone"
@@ -216,8 +215,7 @@
                       src="/assets/img-webp/contact2.webp"
                       alt="Hogan Pools phone number"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" width="130" height="25" />
                   </a>
                 </div>
               </div>
@@ -237,7 +235,7 @@
 
         <div class="navwrap">
           <a class="brand" href="/" aria-label="Hogan Pools">
-            <img src="/assets/img-webp/logo.webp" alt="Hogan Pools logo" class="brand__logo" />
+            <img src="/assets/img-webp/logo.webp" alt="Hogan Pools logo" class="brand__logo" width="300" height="240" />
           </a>
 
           <button
@@ -252,6 +250,7 @@
           <nav id="site-nav" class="nav" aria-label="Primary">
             <a href="/">Home</a>
             <a href="/our-process/">Our Process</a>
+            <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
             <!-- Design nav link hidden for now. Restore when the Design page returns. -->
             <!-- <a href="/design/">Design</a> -->
@@ -319,8 +318,7 @@
                     <img
                       class="about-emblems__img about-emblems__img--fb"
                       src="/assets/img-webp/fb.webp"
-                      alt="Facebook emblem"
-                    />
+                      alt="Facebook emblem" width="1024" height="1024" />
                   </a>
                   <a
                     class="about-emblems__link"
@@ -332,8 +330,7 @@
                     <img
                       class="about-emblems__img about-emblems__img--insta"
                       src="/assets/img-webp/insta.webp"
-                      alt="Instagram emblem"
-                    />
+                      alt="Instagram emblem" width="270" height="270" />
                   </a>
 
                   <a
@@ -346,8 +343,7 @@
                     <img
                       class="about-emblems__img about-emblems__img--yt"
                       src="/assets/img-webp/youtubeicon.webp"
-                      alt="Youtube emblem"
-                    />
+                      alt="Youtube emblem" width="1024" height="1024" />
                   </a>
 
                   <a
@@ -360,8 +356,7 @@
                     <img
                       class="about-emblems__img about-emblems__img--google"
                       src="/assets/img-webp/googlebusinessicon.webp"
-                      alt="Google Business emblem"
-                    />
+                      alt="Google Business emblem" width="1024" height="1024" />
                   </a>
 
                   <a
@@ -374,8 +369,7 @@
                     <img
                       class="about-emblems__img about-emblems__img--npc"
                       src="/assets/img-webp/npc.webp"
-                      alt="NPC emblem"
-                    />
+                      alt="NPC emblem" width="750" height="324" />
                   </a>
                   <a
                     class="about-emblems__link"
@@ -387,8 +381,7 @@
                     <img
                       class="about-emblems__img about-emblems__img--pentair"
                       src="/assets/img-webp/PentairPoolLogo.webp"
-                      alt="Pentair Pool logo"
-                    />
+                      alt="Pentair Pool logo" width="1885" height="520" />
                   </a>
 
                   <a
@@ -401,8 +394,7 @@
                     <img
                       class="about-emblems__img about-emblems__img--bbb"
                       src="/assets/img-webp/bbblogo.webp"
-                      alt="Better Business Bureau Accredited Business emblem"
-                    />
+                      alt="Better Business Bureau Accredited Business emblem" width="800" height="311" />
                   </a>
                 </div>
               </div>
@@ -414,10 +406,12 @@
                     <a class="footer__link footer__privacy" href="/privacy-policy/">
                       Privacy Policy
                     </a>
-                    <time datetime="2026-12-07"> &nbsp;·&nbsp; Last updated December 7, 2026</time>
+                    <time datetime="2026-12-13"> &nbsp;·&nbsp; Last updated December 13, 2026</time>
                   </div>
 
-                  <div class="footer__contact">
+                  <address class="footer__address">325 Brightfield Trail, Ballwin, MO 63021</address>
+
+                <div class="footer__contact">
                     <span class="footer__label"></span>
 
                     <a class="footer__link" href="tel:+16367443242"> ☎ Call us: (636) 744-3242 </a>
@@ -433,6 +427,6 @@
       </div>
     </main>
 
-    <script type="module" src="/js/static-page.js?v=10"></script>
+    <script type="module" src="/js/static-page.js?v=11"></script>
   </body>
 </html>

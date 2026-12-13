@@ -30,6 +30,9 @@
     />
     <meta property="og:url" content="https://www.hoganpools.com/careers/" />
     <meta property="og:image" content="https://www.hoganpools.com/assets/hero/hero-hero_first_frame-jpg-1440.webp" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="810" />
+    <meta property="og:image:alt" content="Custom gunite swimming pool built by Hogan Pools in the St. Louis, Missouri area" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pool Construction Jobs in St. Louis, MO | Hogan Pools" />
     <meta
@@ -47,13 +50,14 @@
             "url": "https://www.hoganpools.com/careers/",
             "description": "Apply for pool construction and support roles with Hogan Pools in the St. Louis area.",
             "isPartOf": {
-              "@type": "WebSite",
-              "name": "Hogan Pools",
-              "url": "https://www.hoganpools.com/"
+              "@id": "https://www.hoganpools.com/#website"
             }
           },
           {
-            "@type": "Organization",
+            "@type": [
+              "Organization",
+              "HomeAndConstructionBusiness"
+            ],
             "name": "Hogan Pools",
             "url": "https://www.hoganpools.com/",
             "logo": "https://www.hoganpools.com/assets/img-webp/logo.webp",
@@ -61,17 +65,19 @@
             "email": "anthony@hoganpools.com",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "325 Brightfield Drive",
+              "streetAddress": "325 Brightfield Trail",
               "addressLocality": "Ballwin",
               "addressRegion": "MO",
               "postalCode": "63021",
               "addressCountry": "US"
-            }
+            },
+            "@id": "https://www.hoganpools.com/#organization"
           },
           {
             "@type": "WebSite",
             "name": "Hogan Pools",
-            "url": "https://www.hoganpools.com/"
+            "url": "https://www.hoganpools.com/",
+            "@id": "https://www.hoganpools.com/#website"
           },
           {
             "@type": "BreadcrumbList",
@@ -96,7 +102,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="stylesheet" href="/css/site.css?v=45" />
+    <link rel="stylesheet" href="/css/site.css?v=46" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -106,8 +112,7 @@
         srcset="/assets/img-webp/img-bg-poster-full-jpg-1440.webp 1440w"
         sizes="100vw"
         fetchpriority="high"
-        alt=""
-      />
+        alt="" width="1440" height="810" />
       <!-- No autoplay/preload here: background-video.js starts it once the page has loaded. -->
       <video
         class="bg__video"
@@ -160,8 +165,7 @@
                   src="/assets/img-webp/contact.webp"
                   alt="Hogan Pools phone number"
                   loading="eager"
-                  decoding="async"
-                />
+                  decoding="async" width="160" height="28" />
               </span>
               <button
                 class="topbar__icon topbar__icon--phone"
@@ -186,8 +190,7 @@
                       src="/assets/img-webp/contact2.webp"
                       alt="Hogan Pools phone number"
                       loading="lazy"
-                      decoding="async"
-                    />
+                      decoding="async" width="130" height="25" />
                   </a>
                 </div>
               </div>
@@ -207,7 +210,7 @@
 
         <div class="navwrap">
           <a class="brand" href="/" aria-label="Hogan Pools">
-            <img src="/assets/img-webp/logo.webp" alt="Hogan Pools logo" class="brand__logo" />
+            <img src="/assets/img-webp/logo.webp" alt="Hogan Pools logo" class="brand__logo" width="300" height="240" />
           </a>
 
           <button
@@ -222,6 +225,7 @@
           <nav id="site-nav" class="nav" aria-label="Primary">
             <a href="/">Home</a>
             <a href="/our-process/">Our Process</a>
+            <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
             <!-- Design nav link hidden for now. Restore when the Design page returns. -->
             <!-- <a href="/design/">Design</a> -->
@@ -294,8 +298,10 @@
                   <a class="footer__link footer__privacy" href="/privacy-policy/">
                     Privacy Policy
                   </a>
-                  <time datetime="2026-12-07"> &nbsp;·&nbsp; Last updated December 7, 2026</time>
+                  <time datetime="2026-12-13"> &nbsp;·&nbsp; Last updated December 13, 2026</time>
                 </div>
+
+                <address class="footer__address">325 Brightfield Trail, Ballwin, MO 63021</address>
 
                 <div class="footer__contact">
                   <a class="footer__link" href="tel:+16367443242"> ☎ Call us: (636) 744-3242 </a>
@@ -311,6 +317,6 @@
       </div>
     </main>
 
-    <script type="module" src="/js/static-page.js?v=10"></script>
+    <script type="module" src="/js/static-page.js?v=11"></script>
   </body>
 </html>

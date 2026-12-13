@@ -2,6 +2,7 @@
 export const ROUTES = {
   home: "home",
   process: "process",
+  replastering: "replastering",
   gallery: "gallery",
   // design: "design",
   about: "about",
@@ -13,6 +14,7 @@ export const ROUTES = {
 const ROUTE_PATHS = {
   home: "/",
   process: "/our-process/",
+  replastering: "/pool-replastering/",
   gallery: "/gallery/",
   // design: "/design/",
   about: "/about-us/",
@@ -24,6 +26,7 @@ const ROUTE_PATHS = {
 const PATH_ROUTES = {
   "/": "home",
   "/our-process/": "process",
+  "/pool-replastering/": "replastering",
   "/gallery/": "gallery",
   // "/design/": "design",
   "/about-us/": "about",

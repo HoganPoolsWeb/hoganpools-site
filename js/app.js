@@ -6,7 +6,7 @@ import {
 } from "./background-video.js?v=3";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
 import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=2";
-import { getRouteFromHref, getRouteFromLocation, loadRoute, routeToPath } from "./router.js?v=2";
+import { getRouteFromHref, getRouteFromLocation, loadRoute, routeToPath } from "./router.js?v=3";
 
 const app = document.getElementById("app");
 const siteHeader = document.getElementById("site-header");
@@ -16,7 +16,7 @@ const prevButton = document.querySelector(".stage__control--left");
 const nextButton = document.querySelector(".stage__control--right");
 
 // Restore "design" in this array when the Design page should reappear in SPA arrow navigation.
-const ROUTE_ORDER = ["home", "process", "gallery", "about", "faq", "financing", "careers"];
+const ROUTE_ORDER = ["home", "process", "replastering", "gallery", "about", "faq", "financing", "careers"];
 
 let cleanupHomeTestimonialsMobileRotator = null;
 let galleryLightboxModulePromise = null;
@@ -79,7 +79,8 @@ function updateSeoForRoute(seo, route) {
   const ogTitle = seo?.ogTitle || title;
   const ogDescription = seo?.ogDescription || description;
   const ogUrl = seo?.ogUrl || canonical;
-  const ogImage = seo?.ogImage || "https://www.hoganpools.com/assets/hero/hero-1440.jpg";
+  const ogImage =
+    seo?.ogImage || "https://www.hoganpools.com/assets/hero/hero-hero_first_frame-jpg-1440.webp";
   const twitterCard = seo?.twitterCard || "summary_large_image";
   const twitterTitle = seo?.twitterTitle || title;
   const twitterDescription = seo?.twitterDescription || description;
@@ -100,6 +101,30 @@ function updateSeoForRoute(seo, route) {
   ensureMetaByProperty("og:image").setAttribute("content", ogImage);
   ensureCanonicalLink().setAttribute("href", canonical);
   syncRouteJsonLd(seo?.jsonLd || []);
+}
+
+function trackSpaPageView(route, title) {
+  if (typeof window.gtag !== "function") return;
+  const pagePath = routeToPath(route);
+  window.gtag("event", "page_view", {
+    page_path: pagePath,
+    page_title: title || document.title,
+    page_location: `${window.location.origin}${pagePath}`,
+  });
+}
+
+function ensureHomeTestimonialsMarqueeClone(root = document) {
+  const track = root?.querySelector?.(".testimonial-track");
+  if (!track) return;
+  if (track.querySelector(".testimonial-track__duplicate")) return;
+  const primarySet = track.querySelector(".testimonial-set");
+  if (!primarySet) return;
+
+  const clone = primarySet.cloneNode(true);
+  clone.classList.add("testimonial-track__duplicate");
+  clone.setAttribute("aria-hidden", "true");
+  clone.removeAttribute("role");
+  track.appendChild(clone);
 }
 
 function syncHomeHeroPriority(route) {
@@ -462,6 +487,7 @@ async function injectPartials() {
             <button type="button" class="mobile-menu-drawer__close" data-mobile-menu-close aria-label="Close menu">&times;</button>
             <a href="/">Home</a>
             <a href="/our-process/">Our Process</a>
+            <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
             <a href="/about-us/">About Us</a>
             <a href="/faq/">FAQ</a>
@@ -616,30 +642,10 @@ async function injectPartials() {
 
 function setIntroState() {
   if (!stage) return;
-  stage.classList.add("is-intro");
-  stage.classList.remove("is-ready", "is-controls");
-
-  if (prefersReducedMotion()) {
-    stage.classList.add("is-ready", "is-controls");
-    stage.classList.remove("is-intro");
-    document.documentElement.classList.add("reduced-motion");
-    revealDeferredHomeHeroContent();
-    return;
-  }
-
-  document.documentElement.classList.remove("reduced-motion");
-
-  const introDelay = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--intro-delay"), 10) || 1800;
-  const cardDelay = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--intro-card"), 10) || 900;
-  const controlsDelay = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--intro-controls"), 10) || 700;
-
-  setTimeout(() => {
-    stage.classList.add("is-ready");
-    revealDeferredHomeHeroContent();
-    setTimeout(() => {
-      stage.classList.add("is-controls");
-    }, controlsDelay);
-  }, introDelay + cardDelay);
+  stage.classList.remove("is-intro");
+  stage.classList.add("is-ready", "is-controls");
+  document.documentElement.classList.toggle("reduced-motion", prefersReducedMotion());
+  revealDeferredHomeHeroContent();
 }
 
 function revealDeferredHomeHeroContent(root = document) {
@@ -714,9 +720,13 @@ async function renderRouteIntoCurrent(route, options = {}) {
   currentRoute = route;
   syncHeaderHeight();
   syncDeferredHomeHeroContent(route, app || document);
+  ensureHomeTestimonialsMarqueeClone(app || document);
   applyTestimonialSizing(app || document);
   updateHomeFitScale();
   initHomeTestimonialsMobileRotator();
+  if (!options.useCurrentDocument) {
+    trackSpaPageView(route, payload?.seo?.title);
+  }
 }
 
 function setStageTransitioning(active) {
@@ -813,8 +823,10 @@ async function slideCardNavigate(route, dir) {
     */
     currentRoute = route;
     history.pushState({ route }, "", routeToPath(route));
+    trackSpaPageView(route, payload?.seo?.title);
     syncHeaderHeight();
     syncDeferredHomeHeroContent(route, app || document);
+    ensureHomeTestimonialsMarqueeClone(app || document);
     applyTestimonialSizing(app || document);
     updateHomeFitScale();
     initHomeTestimonialsMobileRotator();

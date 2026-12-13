@@ -1,15 +1,16 @@
 import { initBackgroundVideo } from "./background-video.js?v=3";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
 import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=2";
-import { loadRoute } from "./router.js?v=2";
+import { loadRoute } from "./router.js?v=3";
 
 (() => {
   const HEADER_DEBUG_ENABLED = /(?:^|\?)headerdebug=1(?:&|$)/i.test(window.location.search);
   // Restore "design" in this array when the Design page should reappear in static-page arrow navigation.
-  const ROUTE_ORDER = ["home", "process", "gallery", "about", "faq", "financing", "careers"];
+  const ROUTE_ORDER = ["home", "process", "replastering", "gallery", "about", "faq", "financing", "careers"];
   const PATH_ROUTES = {
     "/": "home",
     "/our-process/": "process",
+    "/pool-replastering/": "replastering",
     "/gallery/": "gallery",
     // "/design/": "design",
     "/about-us/": "about",
@@ -20,6 +21,7 @@ import { loadRoute } from "./router.js?v=2";
   const ROUTE_PATHS = {
     home: "/",
     process: "/our-process/",
+    replastering: "/pool-replastering/",
     gallery: "/gallery/",
     // design: "/design/",
     about: "/about-us/",
@@ -171,6 +173,7 @@ import { loadRoute } from "./router.js?v=2";
             <button type="button" class="mobile-menu-drawer__close" data-mobile-menu-close aria-label="Close menu">&times;</button>
             <a href="/">Home</a>
             <a href="/our-process/">Our Process</a>
+            <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
             <a href="/about-us/">About Us</a>
             <a href="/faq/">FAQ</a>
@@ -640,6 +643,110 @@ import { loadRoute } from "./router.js?v=2";
       window.scrollTo?.({ top: 0, left: 0, behavior: "auto" });
     };
 
+    const ensureMetaByName = (name) => {
+      let tag = document.head.querySelector(`meta[name="${name}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("name", name);
+        document.head.appendChild(tag);
+      }
+      return tag;
+    };
+
+    const ensureMetaByProperty = (property) => {
+      let tag = document.head.querySelector(`meta[property="${property}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("property", property);
+        document.head.appendChild(tag);
+      }
+      return tag;
+    };
+
+    const ensureCanonicalLink = () => {
+      let link = document.head.querySelector('link[rel="canonical"]');
+      if (!link) {
+        link = document.createElement("link");
+        link.setAttribute("rel", "canonical");
+        document.head.appendChild(link);
+      }
+      return link;
+    };
+
+    const syncRouteJsonLd = (jsonLdBlocks = []) => {
+      document.head.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+        script.remove();
+      });
+
+      jsonLdBlocks
+        .filter((content) => content && content.trim())
+        .forEach((content) => {
+          const script = document.createElement("script");
+          script.type = "application/ld+json";
+          script.textContent = content;
+          document.head.appendChild(script);
+        });
+    };
+
+    const updateSeoForRoute = (seo, route) => {
+      const routePath = routeToPath(route) || "/";
+      const fallbackUrl = `${window.location.origin}${routePath}`;
+      const title = seo?.title || document.title;
+      const description = seo?.description || "";
+      const robots = seo?.robots || "index,follow,max-image-preview:large";
+      const canonical = seo?.canonical || fallbackUrl;
+      const ogType = seo?.ogType || "website";
+      const ogSiteName = seo?.ogSiteName || "Hogan Pools";
+      const ogTitle = seo?.ogTitle || title;
+      const ogDescription = seo?.ogDescription || description;
+      const ogUrl = seo?.ogUrl || canonical;
+      const ogImage =
+        seo?.ogImage || "https://www.hoganpools.com/assets/hero/hero-hero_first_frame-jpg-1440.webp";
+      const twitterCard = seo?.twitterCard || "summary_large_image";
+      const twitterTitle = seo?.twitterTitle || title;
+      const twitterDescription = seo?.twitterDescription || description;
+      const twitterImage = seo?.twitterImage || ogImage;
+
+      document.title = title;
+      ensureMetaByName("description").setAttribute("content", description);
+      ensureMetaByName("robots").setAttribute("content", robots);
+      ensureMetaByName("twitter:card").setAttribute("content", twitterCard);
+      ensureMetaByName("twitter:title").setAttribute("content", twitterTitle);
+      ensureMetaByName("twitter:description").setAttribute("content", twitterDescription);
+      ensureMetaByName("twitter:image").setAttribute("content", twitterImage);
+      ensureMetaByProperty("og:type").setAttribute("content", ogType);
+      ensureMetaByProperty("og:site_name").setAttribute("content", ogSiteName);
+      ensureMetaByProperty("og:title").setAttribute("content", ogTitle);
+      ensureMetaByProperty("og:description").setAttribute("content", ogDescription);
+      ensureMetaByProperty("og:url").setAttribute("content", ogUrl);
+      ensureMetaByProperty("og:image").setAttribute("content", ogImage);
+      ensureCanonicalLink().setAttribute("href", canonical);
+      syncRouteJsonLd(seo?.jsonLd || []);
+    };
+
+    const trackSpaPageView = (route, title) => {
+      if (typeof window.gtag !== "function") return;
+      const pagePath = routeToPath(route);
+      if (!pagePath) return;
+      window.gtag("event", "page_view", {
+        page_path: pagePath,
+        page_title: title || document.title,
+        page_location: `${window.location.origin}${pagePath}`,
+      });
+    };
+
+    const ensureHomeTestimonialsMarqueeClone = (root = document) => {
+      const track = root?.querySelector?.(".testimonial-track");
+      if (!track || track.querySelector(".testimonial-track__duplicate")) return;
+      const primarySet = track.querySelector(".testimonial-set");
+      if (!primarySet) return;
+      const clone = primarySet.cloneNode(true);
+      clone.classList.add("testimonial-track__duplicate");
+      clone.setAttribute("aria-hidden", "true");
+      clone.removeAttribute("role");
+      track.appendChild(clone);
+    };
+
     const renderRoute = async (route) => {
       cleanupProcessPage();
       syncRouteBodyClasses(route);
@@ -651,12 +758,15 @@ import { loadRoute } from "./router.js?v=2";
         stageContent.className = payload.shell.contentClassName;
       }
       syncHeaderNavState(route);
+      updateSeoForRoute(payload.seo, route);
       initObfuscatedPhoneLinks(document);
       initBackgroundVideo(document);
+      ensureHomeTestimonialsMarqueeClone(stageContent || document);
       if (route === "process") {
         initProcessPage(stageContent || document);
       }
       currentRoute = route;
+      trackSpaPageView(route, payload.seo?.title);
       return true;
     };
 

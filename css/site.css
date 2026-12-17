@@ -2339,9 +2339,15 @@ body.is-home .home-stack {
   background: rgba(120, 170, 210, 0.25);
 }
 
-.design-contact summary {
-  width: fit-content;
-  cursor: pointer;
+.design-contact {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.design-contact legend {
+  padding: 0;
 }
 
 .design-contact__fields {

@@ -5,11 +5,11 @@ import {
   startBackgroundVideo,
 } from "./background-video.js?v=5";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
-import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=2";
+import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=3";
 import {
   getNextRoute, getRouteDirection, getRouteFromHref, getRouteFromLocation,
   isStageArrow, loadRoute, routeToPath,
-} from "./router.js?v=13";
+} from "./router.js?v=21";
 
 const app = document.getElementById("app");
 const siteHeader = document.getElementById("site-header");

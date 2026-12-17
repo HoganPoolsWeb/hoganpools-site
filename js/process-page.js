@@ -1,5 +1,5 @@
 const INTERVAL_MS = 5000;
-const slideshowCleanups = new WeakMap();
+const slideshows = new WeakMap();
 const toggleCleanups = new WeakMap();
 const videoCleanups = new WeakMap();
 const activeProcessCleanups = new Set();
@@ -16,16 +16,23 @@ function parseDurationMs(value) {
   return trimmed.includes("ms") ? parsed : parsed * 1000;
 }
 
-function initSlideshow(slideshowEl) {
-  if (slideshowCleanups.has(slideshowEl)) return;
+export function initSlideshow(slideshowEl, { onChange } = {}) {
+  if (slideshows.has(slideshowEl)) return slideshows.get(slideshowEl);
 
   const slides = Array.from(slideshowEl.querySelectorAll(".process-row__slide"));
+  if (!slides.length) return null;
   const dots = Array.from(slideshowEl.querySelectorAll(".process-row__dot"));
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let current = Math.max(0, slides.findIndex((slide) => slide.classList.contains("is-active")));
   let animating = false;
   let timer = 0;
   let transitionTimer = 0;
   let observer = null;
+  let removeTransitionListener;
+  let visible = false;
+  let hovered = slideshowEl.matches(":hover");
+  let focused = slideshowEl.contains(document.activeElement);
+  let paused = false;
   const controller = new AbortController();
   const { signal } = controller;
 
@@ -42,7 +49,8 @@ function initSlideshow(slideshowEl) {
     dots.forEach((dot, i) => {
       const active = i === index;
       dot.classList.toggle("is-active", active);
-      dot.setAttribute("aria-selected", String(active));
+      const state = dot.getAttribute("role") === "tab" ? "aria-selected" : "aria-pressed";
+      dot.setAttribute(state, String(active));
     });
   };
 
@@ -50,9 +58,11 @@ function initSlideshow(slideshowEl) {
     slides.forEach((slide, i) => {
       clearAnimationClasses(slide);
       slide.classList.toggle("is-active", i === index);
+      slide.inert = i !== index;
     });
-    updateDots(index);
     current = index;
+    updateDots(index);
+    onChange?.(index);
   };
 
   const stopTimer = () => {
@@ -63,8 +73,17 @@ function initSlideshow(slideshowEl) {
   };
 
   const startTimer = () => {
-    if (slides.length < 2 || !isInDocument(slideshowEl)) return;
     stopTimer();
+    if (
+      slides.length < 2 ||
+      !visible ||
+      hovered ||
+      focused ||
+      paused ||
+      document.hidden ||
+      reducedMotion.matches ||
+      !isInDocument(slideshowEl)
+    ) return;
     timer = window.setInterval(nextSlide, INTERVAL_MS);
   };
 
@@ -73,6 +92,8 @@ function initSlideshow(slideshowEl) {
       window.clearTimeout(transitionTimer);
       transitionTimer = 0;
     }
+    removeTransitionListener?.();
+    removeTransitionListener = undefined;
   };
 
   function finishTransition(oldSlide, newSlide, next) {
@@ -87,6 +108,10 @@ function initSlideshow(slideshowEl) {
   function goTo(next, direction = "forward") {
     if (animating || next === current || next < 0 || next >= slides.length) return;
     if (!isInDocument(slideshowEl)) return;
+    if (reducedMotion.matches) {
+      setActiveSlide(next);
+      return;
+    }
 
     animating = true;
 
@@ -102,8 +127,11 @@ function initSlideshow(slideshowEl) {
     newSlide.classList.remove("is-active");
     newSlide.classList.add(enterClass);
     oldSlide.classList.add(exitClass);
+    oldSlide.inert = true;
+    newSlide.inert = false;
 
     updateDots(next);
+    onChange?.(next);
 
     const durationMs = parseDurationMs(
       getComputedStyle(newSlide).getPropertyValue("--wipe-duration")
@@ -114,7 +142,6 @@ function initSlideshow(slideshowEl) {
       if (settled) return;
       settled = true;
       clearTransitionTimer();
-      newSlide.removeEventListener("animationend", onAnimEnd);
       finishTransition(oldSlide, newSlide, next);
     };
 
@@ -124,6 +151,7 @@ function initSlideshow(slideshowEl) {
     }
 
     newSlide.addEventListener("animationend", onAnimEnd, { once: true, signal });
+    removeTransitionListener = () => newSlide.removeEventListener("animationend", onAnimEnd);
     transitionTimer = window.setTimeout(settle, durationMs + 100);
   }
 
@@ -141,27 +169,37 @@ function initSlideshow(slideshowEl) {
     observer?.disconnect();
     controller.abort();
     slides.forEach(clearAnimationClasses);
-    slideshowCleanups.delete(slideshowEl);
+    slideshows.delete(slideshowEl);
     activeProcessCleanups.delete(cleanup);
   };
 
-  slideshowCleanups.set(slideshowEl, cleanup);
-  activeProcessCleanups.add(cleanup);
+  const api = {
+    cleanup,
+    select(index) {
+      clearTransitionTimer();
+      animating = false;
+      setActiveSlide(index);
+      startTimer();
+    },
+    setPaused(value) {
+      paused = value;
+      startTimer();
+    },
+  };
+  slideshows.set(slideshowEl, api);
 
   if (!slideshowEl.hasAttribute("tabindex")) {
     slideshowEl.setAttribute("tabindex", "0");
   }
 
-  if (!slides.length) return;
   setActiveSlide(current);
-  if (slides.length < 2) return;
+  if (slides.length < 2) return api;
 
   dots.forEach((dot, index) => {
     dot.addEventListener(
       "click",
       () => {
         if (animating) return;
-        stopTimer();
         goTo(index, index > current ? "forward" : "backward");
         startTimer();
       },
@@ -169,27 +207,36 @@ function initSlideshow(slideshowEl) {
     );
   });
 
-  slideshowEl.addEventListener("mouseenter", stopTimer, { signal });
-  slideshowEl.addEventListener("mouseleave", startTimer, { signal });
-  slideshowEl.addEventListener("focusin", stopTimer, { signal });
-  slideshowEl.addEventListener("focusout", startTimer, { signal });
+  slideshowEl.addEventListener("mouseenter", () => {
+    hovered = true;
+    stopTimer();
+  }, { signal });
+  slideshowEl.addEventListener("mouseleave", () => {
+    hovered = false;
+    startTimer();
+  }, { signal });
+  slideshowEl.addEventListener("focusin", () => {
+    focused = true;
+    stopTimer();
+  }, { signal });
+  slideshowEl.addEventListener("focusout", (event) => {
+    focused = slideshowEl.contains(event.relatedTarget);
+    startTimer();
+  }, { signal });
+  document.addEventListener("visibilitychange", startTimer, { signal });
+  reducedMotion.addEventListener("change", startTimer, { signal });
   slideshowEl.addEventListener(
     "keydown",
     (event) => {
-      if (animating) return;
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        event.stopPropagation();
-        stopTimer();
-        nextSlide();
-        startTimer();
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        event.stopPropagation();
-        stopTimer();
-        previousSlide();
-        startTimer();
+      if (animating || !["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (slides[current].contains(document.activeElement)) {
+        slideshowEl.focus({ preventScroll: true });
       }
+      if (event.key === "ArrowRight") nextSlide();
+      else previousSlide();
+      startTimer();
     },
     { signal }
   );
@@ -197,16 +244,14 @@ function initSlideshow(slideshowEl) {
   observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          startTimer();
-        } else {
-          stopTimer();
-        }
+        visible = entry.intersectionRatio >= 0.5;
+        startTimer();
       });
     },
     { threshold: 0.5 }
   );
   observer.observe(slideshowEl);
+  return api;
 }
 
 // Off-screen loops start (and download) only once scrolled into view. Firefox otherwise downloads
@@ -277,7 +322,10 @@ export function initProcessPage(root = document) {
 
   processRoot
     .querySelectorAll(".process-row__slideshow")
-    .forEach((slideshowEl) => initSlideshow(slideshowEl));
+    .forEach((slideshowEl) => {
+      const slideshow = initSlideshow(slideshowEl);
+      if (slideshow) activeProcessCleanups.add(slideshow.cleanup);
+    });
 
   processRoot
     .querySelectorAll(".process-step__toggle")

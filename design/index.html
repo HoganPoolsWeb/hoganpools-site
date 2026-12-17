@@ -76,7 +76,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="stylesheet" href="/css/site.css?v=62" />
+    <link rel="stylesheet" href="/css/site.css?v=77" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -216,7 +216,7 @@
         <div class="stage__card">
           <div class="stage__content">
             <section class="design-page" data-design-root>
-              <section class="design-showcase container" aria-labelledby="design-cad-heading">
+              <section class="design-showcase" aria-labelledby="design-cad-heading">
                 <header class="page-hero design-showcase__copy">
                   <h1>Design</h1>
                   <div class="page-hero__divider" aria-hidden="true"></div>
@@ -240,24 +240,52 @@
                   </button>
                 </header>
                 <figure class="design-showcase__figure">
-                  <a href="/assets/img-webp/cad-pool-concept-1.webp" data-design-render-link aria-label="Enlarge the pool rendering">
-                    <img
-                      src="/assets/img-webp/cad-pool-concept-1-preview.webp"
-                      width="1280"
-                      height="720"
-                      alt="Elevated view of the pool, patio, and rear of the house."
-                      fetchpriority="high"
-                    />
-                  </a>
+                  <div class="process-row__slideshow design-render-slideshow" role="region" aria-label="Pool rendering slideshow">
+                    <div class="process-row__slides">
+                      <div class="process-row__slide is-active">
+                        <a href="/assets/img-webp/cad-pool-concept-1.webp" aria-label="Enlarge rendering 1">
+                          <img
+                            src="/assets/img-webp/cad-pool-concept-1-preview.webp"
+                            width="1280"
+                            height="720"
+                            alt="Elevated view of the pool, patio, and rear of the house."
+                            fetchpriority="high"
+                          />
+                        </a>
+                      </div>
+                      <div class="process-row__slide" inert>
+                        <a href="/assets/img-webp/cad-pool-concept-4.webp" aria-label="Enlarge rendering 2">
+                          <img
+                            src="/assets/img-webp/cad-pool-concept-4-preview.webp"
+                            width="1280"
+                            height="720"
+                            alt="View from the lounge chairs across the pool toward the house."
+                            decoding="async"
+                          />
+                        </a>
+                      </div>
+                      <div class="process-row__slide" inert>
+                        <a href="/assets/img-webp/cad-pool-concept-5.webp" aria-label="Enlarge rendering 3">
+                          <img
+                            src="/assets/img-webp/cad-pool-concept-5-preview.webp"
+                            width="1280"
+                            height="720"
+                            alt="Close-up of the pool’s sun shelf with two in-water loungers."
+                            decoding="async"
+                          />
+                        </a>
+                      </div>
+                    </div>
+                    <div class="process-row__dots" role="group" aria-label="Choose a rendering" hidden>
+                      <button class="process-row__dot is-active" type="button" aria-pressed="true" aria-label="Rendering 1"></button>
+                      <button class="process-row__dot" type="button" aria-pressed="false" aria-label="Rendering 2"></button>
+                      <button class="process-row__dot" type="button" aria-pressed="false" aria-label="Rendering 3"></button>
+                    </div>
+                  </div>
                   <figcaption>
                     Three views of a sample 3D pool concept.
-                    <a href="/assets/img-webp/cad-pool-concept-1.webp" data-design-render-link>Enlarge rendering</a>
+                    <button class="home-cta home-cta--ghost" type="button" data-design-render-playback hidden>Pause slideshow</button>
                   </figcaption>
-                  <div class="design-controls design-render-slides" data-design-render-slides hidden>
-                    <button class="home-cta home-cta--ghost" type="button" data-design-render-step="-1" aria-label="Previous rendering">Previous</button>
-                    <span role="status" data-design-render-position>1 / 3</span>
-                    <button class="home-cta home-cta--ghost" type="button" data-design-render-step="1" aria-label="Next rendering">Next</button>
-                  </div>
                 </figure>
                 <dialog class="design-render-dialog" aria-labelledby="design-render-title">
                   <header class="design-render-dialog__toolbar">
@@ -428,84 +456,143 @@
                     </p>
                   </section>
 
-                  <section class="design-panel" aria-labelledby="design-sketch-heading">
+                  <section class="design-panel design-sketch-panel" aria-labelledby="design-sketch-heading">
                     <h2 id="design-sketch-heading">2. Sketch your pool</h2>
-                    <div class="design-toolbar">
-                      <div class="design-controls" role="group" aria-label="Drawing mode">
-                        <button
-                          type="button"
-                          class="btn design-btn is-active"
-                          data-design-action="explore"
-                          aria-pressed="true"
-                          disabled
-                        >
-                          Explore
-                        </button>
-                        <button
-                          type="button"
-                          class="btn design-btn"
-                          data-design-action="draw"
-                          aria-pressed="false"
-                          disabled
-                        >
-                          Draw pool
-                        </button>
+                    <div class="design-sketch-workspace">
+                      <div class="design-sketch-tools">
+                        <div class="design-controls design-drawing-tools">
+                          <fieldset class="design-tool-group">
+                            <legend>Drawing tools</legend>
+                            <div class="design-controls design-tool-pair">
+                              <button
+                                type="button"
+                                class="btn design-btn is-active"
+                                data-design-action="explore"
+                                aria-pressed="true"
+                                disabled
+                              >
+                                Explore
+                              </button>
+                              <button
+                                type="button"
+                                class="btn design-btn"
+                                data-design-action="draw"
+                                aria-pressed="false"
+                                disabled
+                              >
+                                Draw custom
+                              </button>
+                            </div>
+                          </fieldset>
+                          <fieldset class="design-tool-group" data-design-presets hidden>
+                            <legend>Starter shapes</legend>
+                            <div class="design-controls design-preset-options">
+                              <button class="btn design-btn design-preset-button" type="button" data-design-preset="rectangle" aria-pressed="false">
+                                <span class="design-preset-icon" aria-hidden="true"></span>
+                                <span>Rectangular</span>
+                              </button>
+                              <button class="btn design-btn design-preset-button" type="button" data-design-preset="oval" aria-pressed="false">
+                                <span class="design-preset-icon" aria-hidden="true"></span>
+                                <span>Oval</span>
+                              </button>
+                              <button class="btn design-btn design-preset-button" type="button" data-design-preset="kidney" aria-pressed="false">
+                                <span class="design-preset-icon" aria-hidden="true"></span>
+                                <span>Kidney-shaped</span>
+                              </button>
+                            </div>
+                          </fieldset>
+                        </div>
+                        <fieldset class="design-tool-group">
+                          <legend>Map view</legend>
+                          <div class="design-controls design-tool-pair">
+                            <button
+                              type="button"
+                              class="btn design-btn is-active"
+                              data-design-action="view-street"
+                              aria-pressed="true"
+                              disabled
+                            >
+                              Street
+                            </button>
+                            <button
+                              type="button"
+                              class="btn design-btn"
+                              data-design-action="view-satellite"
+                              aria-pressed="false"
+                              disabled
+                            >
+                              Satellite
+                            </button>
+                          </div>
+                        </fieldset>
                       </div>
-                      <div class="design-controls" role="group" aria-label="Map view">
-                        <button
-                          type="button"
-                          class="btn design-btn is-active"
-                          data-design-action="view-street"
-                          aria-pressed="true"
-                          disabled
-                        >
-                          Street
-                        </button>
-                        <button
-                          type="button"
-                          class="btn design-btn"
-                          data-design-action="view-satellite"
-                          aria-pressed="false"
-                          disabled
-                        >
-                          Satellite
-                        </button>
+                      <div class="design-sketch-canvas">
+                        <p class="design-hint" id="design-map-hint" aria-live="polite">
+                          Find your yard, then choose a starter shape or Draw custom.
+                        </p>
+                        <div class="design-map-wrap">
+                          <div
+                            class="design-map"
+                            id="design-map"
+                            role="region"
+                            aria-label="Pool design map"
+                            aria-describedby="design-map-hint"
+                          ></div>
+                          <span class="design-map-crosshair" aria-hidden="true"></span>
+                        </div>
                       </div>
-                    </div>
-                    <p class="design-hint" id="design-map-hint" aria-live="polite">
-                      Find your yard, then select Draw pool.
-                    </p>
-                    <div class="design-map-wrap">
-                      <div
-                        class="design-map"
-                        id="design-map"
-                        role="region"
-                        aria-label="Pool design map"
-                        aria-describedby="design-map-hint"
-                      ></div>
-                      <span class="design-map-crosshair" aria-hidden="true"></span>
-                    </div>
-                    <div class="design-toolbar">
-                      <p class="design-status" data-sketch-status role="status">
-                        No corners placed
-                      </p>
-                      <div class="design-controls" role="group" aria-label="Sketch actions">
-                        <button
-                          type="button"
-                          class="btn design-btn"
-                          data-design-action="undo"
-                          disabled
-                        >
-                          Undo
-                        </button>
-                        <button
-                          type="button"
-                          class="btn design-btn"
-                          data-design-action="clear"
-                          disabled
-                        >
-                          Clear sketch
-                        </button>
+                      <div class="design-sketch-edits">
+                        <form class="design-preset-editor" data-design-preset-editor hidden>
+                          <fieldset class="design-tool-group">
+                            <legend>Pool size and position</legend>
+                            <div class="design-preset-fields">
+                              <label class="design-label">Length (ft)
+                                <input class="design-input" name="length" type="number" inputmode="decimal" min="1" max="500" step="0.1" required />
+                              </label>
+                              <label class="design-label">Width (ft)
+                                <input class="design-input" name="width" type="number" inputmode="decimal" min="1" max="500" step="0.1" required />
+                              </label>
+                            </div>
+                            <div class="design-controls" data-design-preset-placement-actions hidden>
+                              <button class="btn design-btn" type="button" data-design-action="place-center">Place at map center</button>
+                              <button class="btn design-btn" type="button" data-design-action="cancel-placement">Cancel</button>
+                            </div>
+                            <div class="design-controls" data-design-preset-edit-actions hidden>
+                              <button class="btn design-btn" type="button" data-design-action="move">Move pool</button>
+                              <button class="btn design-btn" type="button" data-design-action="rotate">Rotate 90°</button>
+                              <button class="btn design-btn" type="button" data-design-action="fit">Zoom to pool</button>
+                              <label class="design-label design-keep-proportions">
+                                <input type="checkbox" name="keep-proportions" /> Keep proportions
+                              </label>
+                            </div>
+                          </fieldset>
+                        </form>
+                        <div class="design-toolbar">
+                          <p class="design-status" data-sketch-status role="status">
+                            No pool outline yet
+                          </p>
+                          <fieldset class="design-tool-group">
+                            <legend>Sketch actions</legend>
+                            <div class="design-controls design-tool-pair">
+                              <button
+                                type="button"
+                                class="btn design-btn"
+                                data-design-action="undo"
+                                disabled
+                              >
+                                Undo
+                              </button>
+                              <button
+                                type="button"
+                                class="btn design-btn"
+                                data-design-action="clear"
+                                disabled
+                              >
+                                Clear sketch
+                              </button>
+                            </div>
+                          </fieldset>
+                        </div>
                       </div>
                     </div>
                     <p class="design-hint">
@@ -601,7 +688,7 @@
                       <textarea class="design-input" rows="8" readonly></textarea>
                     </label>
                     <p class="design-status" id="design-share-status" data-design-status role="status">
-                      Place at least 3 corners to download your sketch.
+                      Place a starter shape or draw at least 3 corners to download your sketch.
                     </p>
                   </section>
                 </div>
@@ -643,6 +730,6 @@
       </div>
     </footer>
 
-    <script type="module" src="/js/static-page.js?v=22"></script>
+    <script type="module" src="/js/static-page.js?v=30"></script>
   </body>
 </html>

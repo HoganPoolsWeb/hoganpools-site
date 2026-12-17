@@ -110,7 +110,7 @@ let designImport;
 export function initRouteDesign(root = document) {
   const design = root.querySelector("[data-design-root]");
   if (!design) return;
-  designImport ??= import("./design-tool.js?v=12").then((module) => (designModule = module));
+  designImport ??= import("./design-tool.js?v=20").then((module) => (designModule = module));
   designImport.then((module) => {
     if (design.isConnected) module.initDesignTool(design);
   });

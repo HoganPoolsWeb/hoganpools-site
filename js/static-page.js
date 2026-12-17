@@ -1,10 +1,10 @@
 import { initBackgroundVideo } from "./background-video.js?v=5";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
-import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=2";
+import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=3";
 import {
   ROUTE_ORDER, getNextRoute, getRouteDirection, getRouteFromHref, initRouteDesign,
   isStageArrow, loadRoute, routeToPath,
-} from "./router.js?v=13";
+} from "./router.js?v=21";
 
 (() => {
   const HEADER_DEBUG_ENABLED = /(?:^|\?)headerdebug=1(?:&|$)/i.test(window.location.search);

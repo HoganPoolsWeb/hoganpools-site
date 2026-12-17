@@ -1,0 +1,64 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  margin-top: 1.5rem;
+}
+
+.contact-form,
+.contact-form label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.contact-form {
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #7896a6;
+  border-radius: 0.4rem;
+  background: #0b2432;
+  color: #fff;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-form button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-direct {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-direct h2 {
+  margin: 0 0 0.25rem;
+}
+
+@media (max-width: 700px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

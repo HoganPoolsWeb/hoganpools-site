@@ -138,7 +138,7 @@
       imagesizes="100vw"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="/css/site.css?v=46" />
+    <link rel="stylesheet" href="/css/site.css?v=61" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -236,7 +236,7 @@
               class="topbar__icon topbar__icon--menu navtoggle navtoggle--mobile"
               type="button"
               aria-expanded="false"
-              aria-controls="site-nav"
+              aria-controls="mobile-menu-drawer"
               aria-label="Open menu"
               data-icon-toggle="true"
             >
@@ -255,7 +255,7 @@
             class="navtoggle navtoggle--inline"
             type="button"
             aria-expanded="false"
-            aria-controls="site-nav"
+            aria-controls="mobile-menu-drawer"
           >
             Menu
           </button>
@@ -265,8 +265,7 @@
             <a href="/our-process/">Our Process</a>
             <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
-            <!-- Design nav link hidden for now. Restore when the Design page returns. -->
-            <!-- <a href="/design/">Design</a> -->
+            <a href="/design/">Design</a>
             <a href="/about-us/">About Us</a>
             <a href="/faq/">FAQ</a>
             <a href="/financing/">Financing</a>
@@ -315,7 +314,7 @@
                   <li>
                     <strong>Contact form submissions</strong> - If you submit a contact or inquiry
                     form on this site, we collect the information you provide, such as your name,
-                    phone number, email address, and any message content. We use this information to
+                    phone number, email address, project ZIP code, and any message content. We use this information to
                     respond to your inquiry, provide requested information, prepare project
                     estimates, and communicate with you regarding your request.
                   </li>
@@ -358,12 +357,19 @@
                   >.
                 </p>
 
+                <p>
+                  FormSubmit processes contact form submissions and forwards them to Hogan Pools
+                  by email. FormSubmit retains submissions for 30 days and uses Google reCAPTCHA
+                  to filter spam. See the
+                  <a href="https://formsubmit.co/privacy.pdf">FormSubmit Privacy Policy</a>.
+                </p>
+
                 <h2>Data Retention</h2>
 
                 <p>
                   Analytics data collected by Google Analytics is retained according to the data
-                  retention settings configured in our GA4 property. Contact form submissions are
-                  retained only as long as necessary to fulfill your request.
+                  retention settings configured in our GA4 property. Hogan Pools retains inquiry emails only as long as necessary to fulfill
+                  your request.
                 </p>
 
                 <h2>Your Rights</h2>
@@ -440,6 +446,7 @@
                     <address class="footer__address">325 Brightfield Trail, Ballwin, MO 63021</address>
 
                 <div class="footer__contact">
+                      <a class="footer__link" href="/contact/">Contact Us</a>
                       <a class="footer__link" href="tel:+16367443242">
                         ☎ Call us: (636) 744-3242
                       </a>
@@ -457,6 +464,6 @@
       </div>
     </main>
 
-    <script type="module" src="/js/static-page.js?v=11"></script>
+    <script type="module" src="/js/static-page.js?v=14"></script>
   </body>
 </html>

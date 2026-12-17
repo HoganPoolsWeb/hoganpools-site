@@ -141,7 +141,7 @@
       imagesrcset="/assets/img-webp/img-bg-poster-full-jpg-1440.webp 1440w"
       imagesizes="100vw"
     />
-    <link rel="stylesheet" href="/css/site.css?v=46" />
+    <link rel="stylesheet" href="/css/site.css?v=63" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -239,7 +239,7 @@
               class="topbar__icon topbar__icon--menu navtoggle navtoggle--mobile"
               type="button"
               aria-expanded="false"
-              aria-controls="site-nav"
+              aria-controls="mobile-menu-drawer"
               aria-label="Open menu"
               data-icon-toggle="true"
             >
@@ -258,7 +258,7 @@
             class="navtoggle navtoggle--inline"
             type="button"
             aria-expanded="false"
-            aria-controls="site-nav"
+            aria-controls="mobile-menu-drawer"
           >
             Menu
           </button>
@@ -268,8 +268,7 @@
             <a href="/our-process/">Our Process</a>
             <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
-            <!-- Design nav link hidden for now. Restore when the Design page returns. -->
-            <!-- <a href="/design/">Design</a> -->
+            <a href="/design/">Design</a>
             <a href="/about-us/">About Us</a>
             <a href="/faq/">FAQ</a>
             <a href="/financing/">Financing</a>
@@ -369,8 +368,8 @@
 
                 <ul class="home-intro__bullets">
                   <li>
-                    Custom gunite pool designs tailored to each homeowner's backyard, lifestyle, and
-                    goals
+                    <a href="/design/">Custom gunite pool designs</a> tailored to each homeowner's
+                    backyard, lifestyle, and goals
                   </li>
                   <li>
                     Complete project management from pool design and excavation through construction
@@ -385,9 +384,8 @@
               </section>
 
               <div class="home-ctas">
-                <!-- Design CTA hidden for now. Restore when the Design page returns. -->
-                <!-- <a class="home-cta home-cta--primary" href="/design/">Start Your Pool Design</a> -->
-                <a class="home-cta home-cta--primary" href="/gallery/">View Our Pool Gallery</a>
+                <a class="home-cta home-cta--primary" href="/contact/">Contact Us</a>
+                <a class="home-cta home-cta--ghost" href="/gallery/">View Our Pool Gallery</a>
                 <a class="home-cta home-cta--ghost" href="/our-process/">See Our Process</a>
                 <a class="home-cta home-cta--ghost" href="/pool-replastering/">Pool Replastering</a>
               </div>
@@ -440,6 +438,13 @@
 
                   <footer class="site-footer">
                     <div class="footer__content">
+                      <a
+                        class="footer__link footer__accreditation"
+                        href="https://www.bbb.org/us/mo/ballwin/profile/gunite-pool-contractor/hogan-pools-llc-0734-1000054063"
+                      >
+                        BBB Accredited Business with an A+ rating
+                      </a>
+
                       <div class="footer__copyright">
                         © 2026 Hogan Pools &nbsp;·&nbsp;
                         <a class="footer__link footer__privacy" href="/privacy-policy/">
@@ -455,6 +460,7 @@
                       </address>
 
                       <div class="footer__contact">
+                        <a class="footer__link" href="/contact/">Contact Us</a>
                         <a class="footer__link" href="tel:+16367443242">
                           ☎ Call us: (636) 744-3242
                         </a>
@@ -484,6 +490,6 @@
     </main>
 
     <!-- Load app as ES6 module -->
-    <script type="module" src="/js/app.js?v=10"></script>
+    <script type="module" src="/js/app.js?v=21"></script>
   </body>
 </html>

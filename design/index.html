@@ -14,19 +14,19 @@
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Pool Design Tool | St. Louis Custom Pools | Hogan Pools</title>
+    <title>Design | St. Louis Custom Pools | Hogan Pools</title>
     <meta
       name="description"
-      content="Sketch a custom pool for your St. Louis-area backyard, then send your concept to Hogan Pools for a consultation and quote."
+      content="See how a custom pool could fit your backyard. Explore the decisions you’ll make with Hogan Pools’ in-house designer and try sketching your own layout."
     />
-    <meta name="robots" content="noindex,follow" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://www.hoganpools.com/design/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hogan Pools" />
-    <meta property="og:title" content="Pool Design Tool | St. Louis Custom Pools | Hogan Pools" />
+    <meta property="og:title" content="Design | St. Louis Custom Pools | Hogan Pools" />
     <meta
       property="og:description"
-      content="Sketch a custom pool for your St. Louis-area backyard and send it to Hogan Pools."
+      content="See how a custom pool could fit your backyard. Explore the decisions you’ll make with Hogan Pools’ in-house designer and try sketching your own layout."
     />
     <meta property="og:url" content="https://www.hoganpools.com/design/" />
     <meta property="og:image" content="https://www.hoganpools.com/assets/hero/hero-hero_first_frame-jpg-1440.webp" />
@@ -34,10 +34,10 @@
     <meta property="og:image:height" content="810" />
     <meta property="og:image:alt" content="Custom gunite swimming pool built by Hogan Pools in the St. Louis, Missouri area" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pool Design Tool | St. Louis Custom Pools | Hogan Pools" />
+    <meta name="twitter:title" content="Design | St. Louis Custom Pools | Hogan Pools" />
     <meta
       name="twitter:description"
-      content="Sketch a custom pool for your St. Louis-area backyard and send it to Hogan Pools."
+      content="See how a custom pool could fit your backyard. Explore the decisions you’ll make with Hogan Pools’ in-house designer and try sketching your own layout."
     />
     <meta name="twitter:image" content="https://www.hoganpools.com/assets/hero/hero-hero_first_frame-jpg-1440.webp" />
     <script type="application/ld+json">
@@ -46,9 +46,9 @@
         "@graph": [
           {
             "@type": "WebPage",
-            "name": "Pool Design Tool",
+            "name": "Design",
             "url": "https://www.hoganpools.com/design/",
-            "description": "Sketch a custom pool for your St. Louis-area backyard, then send your concept to Hogan Pools for a consultation and quote.",
+            "description": "See how a custom pool could fit your backyard. Explore the decisions you’ll make with Hogan Pools’ in-house designer and try sketching your own layout.",
             "isPartOf": {
               "@id": "https://www.hoganpools.com/#website"
             }
@@ -76,7 +76,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="stylesheet" href="/css/site.css?v=46" />
+    <link rel="stylesheet" href="/css/site.css?v=62" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -173,7 +173,7 @@
               class="topbar__icon topbar__icon--menu navtoggle navtoggle--mobile"
               type="button"
               aria-expanded="false"
-              aria-controls="site-nav"
+              aria-controls="mobile-menu-drawer"
               aria-label="Open menu"
               data-icon-toggle="true"
             >
@@ -191,7 +191,7 @@
             class="navtoggle navtoggle--inline"
             type="button"
             aria-expanded="false"
-            aria-controls="site-nav"
+            aria-controls="mobile-menu-drawer"
           >
             Menu
           </button>
@@ -201,8 +201,7 @@
             <a href="/our-process/">Our Process</a>
             <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
-            <!-- Design nav link hidden for now. Restore when the Design page returns. -->
-            <!-- <a href="/design/" aria-current="page">Design</a> -->
+            <a href="/design/" aria-current="page">Design</a>
             <a href="/about-us/">About Us</a>
             <a href="/faq/">FAQ</a>
             <a href="/financing/">Financing</a>
@@ -217,135 +216,394 @@
         <div class="stage__card">
           <div class="stage__content">
             <section class="design-page" data-design-root>
-              <section class="page-hero">
-                <div class="container">
-                  <h1>Design Your Pool Concept</h1>
+              <section class="design-showcase container" aria-labelledby="design-cad-heading">
+                <header class="page-hero design-showcase__copy">
+                  <h1>Design</h1>
+                  <div class="page-hero__divider" aria-hidden="true"></div>
+                  <h2 id="design-cad-heading">What would a pool look like in your backyard?</h2>
                   <p>
-                    Use the map to locate your property, sketch your ideal pool shape, and send us
-                    your concept so we can plan your consultation.
+                    How much yard would you keep open? Where would you sit after a swim? You’ll
+                    look at those details with our <strong>in-house CAD designer</strong> in a 3D
+                    mockup of your yard. You can see how the pool and patio fit and tell us what
+                    you’d like to change before construction begins.
                   </p>
-                </div>
+                  <p class="design-showcase__contact">
+                    Call <a href="tel:+16367443242">(636) 744-3242</a>
+                    or <a href="/contact/">tell us about your backyard</a>.
+                  </p>
+                  <button
+                    type="button"
+                    class="home-cta home-cta--ghost design-sketch-jump"
+                    aria-controls="design-sketch-tool"
+                  >
+                    Try the backyard sketch tool
+                  </button>
+                </header>
+                <figure class="design-showcase__figure">
+                  <a href="/assets/img-webp/cad-pool-concept-1.webp" data-design-render-link aria-label="Enlarge the pool rendering">
+                    <img
+                      src="/assets/img-webp/cad-pool-concept-1-preview.webp"
+                      width="1280"
+                      height="720"
+                      alt="Elevated view of the pool, patio, and rear of the house."
+                      fetchpriority="high"
+                    />
+                  </a>
+                  <figcaption>
+                    Three views of a sample 3D pool concept.
+                    <a href="/assets/img-webp/cad-pool-concept-1.webp" data-design-render-link>Enlarge rendering</a>
+                  </figcaption>
+                  <div class="design-controls design-render-slides" data-design-render-slides hidden>
+                    <button class="home-cta home-cta--ghost" type="button" data-design-render-step="-1" aria-label="Previous rendering">Previous</button>
+                    <span role="status" data-design-render-position>1 / 3</span>
+                    <button class="home-cta home-cta--ghost" type="button" data-design-render-step="1" aria-label="Next rendering">Next</button>
+                  </div>
+                </figure>
+                <dialog class="design-render-dialog" aria-labelledby="design-render-title">
+                  <header class="design-render-dialog__toolbar">
+                    <h2 id="design-render-title">Sample 3D pool concept</h2>
+                    <div class="design-controls design-render-slides" data-design-render-slides hidden>
+                      <button class="home-cta home-cta--ghost" type="button" data-design-render-step="-1" aria-label="Previous rendering">Previous</button>
+                      <span role="status" data-design-render-position>1 / 3</span>
+                      <button class="home-cta home-cta--ghost" type="button" data-design-render-step="1" aria-label="Next rendering">Next</button>
+                    </div>
+                    <div class="design-controls">
+                      <button class="home-cta home-cta--ghost" type="button" data-design-render-zoom aria-pressed="false">Actual size</button>
+                      <form method="dialog">
+                        <button class="home-cta home-cta--primary" type="submit" autofocus>Close</button>
+                      </form>
+                    </div>
+                  </header>
+                  <div class="design-render-dialog__view" tabindex="0" role="region" aria-label="Scrollable pool rendering">
+                    <img
+                      width="1920"
+                      height="1080"
+                      alt="Elevated view of the pool, patio, and rear of the house."
+                    />
+                  </div>
+                </dialog>
               </section>
 
-              <section class="content-block design-intro">
-                <div class="container">
-                  <h2>How it works</h2>
-                  <ol class="design-steps">
-                    <li>Enter your address and zoom in to your home.</li>
-                    <li>Tap directly on the map to trace the pool layout you have in mind.</li>
-                    <li>
-                      Download your snapshot and send it to our team so we can prepare your
-                      consultation.
-                    </li>
-                  </ol>
-                </div>
-              </section>
-
-              <section class="content-block design-tool">
-                <div class="container design-tool__grid">
+              <section class="container design-guide" aria-labelledby="design-decisions-heading">
+                <h2 id="design-decisions-heading">What would make the pool work for you?</h2>
+                <div class="design-guide__choices">
                   <div class="design-panel">
-                    <label class="design-label" for="design-address">Property address</label>
-                    <div class="design-address-row">
-                      <input
-                        id="design-address"
-                        class="design-input"
-                        type="text"
-                        placeholder="123 Main St"
-                        autocomplete="street-address"
-                      />
+                    <h3>How much space do you want to keep open?</h3>
+                    <p>
+                      See how the proposed size and shape sit next to your house and what room
+                      you’ll have left for the rest of your yard.
+                    </p>
+                  </div>
+                  <div class="design-panel">
+                    <h3>How will you get in and out?</h3>
+                    <p>
+                      Picture which end you’d rather enter from, where the steps could go, and
+                      whether you’d use a tanning ledge or a spa.
+                    </p>
+                  </div>
+                  <div class="design-panel">
+                    <h3>Where will everyone sit?</h3>
+                    <p>
+                      Follow the walk from your back door to the pool. Is there room for the chairs
+                      you want and a clear path past them when you have people over?
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="container design-panel design-guide"
+                aria-labelledby="design-process-heading"
+              >
+                <h2 id="design-process-heading">
+                  What happens when you’re ready to talk?
+                </h2>
+                <ol class="design-guide__steps">
+                  <li>
+                    <h3>Start with how you’d use the pool</h3>
+                    <p>
+                      Tell us what a good afternoon in your backyard would look like. That
+                      gives us a starting point for what should go into the design.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>See what fits your property</h3>
+                    <p>
+                      We’ll look at your yard together and talk through where a pool could go,
+                      what you’d like to keep, and which features fit the space.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Tell us what feels right in 3D</h3>
+                    <p>
+                      Take a look at the mockup with your designer. If you’d prefer more room
+                      by the steps or a different patio layout, this is the time to say so.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Know what happens before work begins</h3>
+                    <p>
+                      Once we’ve settled on the design together, we’ll handle the required permits
+                      and approvals before we break ground.
+                    </p>
+                  </li>
+                </ol>
+                <div class="design-guide__links">
+                  <a class="home-cta home-cta--ghost" href="/our-process/"
+                    >See how we build your pool</a
+                  >
+                  <a class="home-cta home-cta--ghost" href="/gallery/">Browse completed pools</a>
+                </div>
+              </section>
+
+              <section
+                class="container design-panel design-guide"
+                aria-labelledby="design-faq-heading"
+              >
+                <h2 id="design-faq-heading">Questions before you start</h2>
+                <details>
+                  <summary>Do I need a sketch before I call?</summary>
+                  <p>
+                    You can call with a general idea or just a question about your yard. If you
+                    enjoy sketching, the map below gives you a place to try a layout first.
+                  </p>
+                </details>
+                <details>
+                  <summary>What if my backyard is small?</summary>
+                  <p>
+                    Tell us what you’d most like to have and what space you want to keep. We’ll look
+                    at your property together and talk through a layout that makes sense for it.
+                  </p>
+                </details>
+                <details>
+                  <summary>What design choices affect the cost?</summary>
+                  <p>
+                    Your yard’s terrain, the size of the pool, finishes, and features such as a
+                    spa or lighting can all affect the cost. If you have a budget in mind, bring
+                    it up early so we can talk through where you’d rather spend it.
+                  </p>
+                </details>
+                <a class="design-guide__faq-link" href="/faq/">Read more pool FAQs</a>
+              </section>
+
+              <section
+                class="design-tool"
+                id="design-sketch-tool"
+                aria-labelledby="design-sketch-tool-heading"
+              >
+                <div class="container design-tool__grid">
+                  <div>
+                    <h2 id="design-sketch-tool-heading" tabindex="-1">Want to try a layout in your yard?</h2>
+                    <p>
+                      Use the map to show where you’re picturing the pool. A rough outline is
+                      enough to get the conversation started. We’ll look at the property together
+                      before confirming the placement or dimensions.
+                    </p>
+                  </div>
+                  <section class="design-panel" aria-labelledby="design-find-heading">
+                    <h2 id="design-find-heading">1. Find your property</h2>
+                    <form class="design-search" data-design-search>
+                      <label class="design-label" for="design-address">Property address</label>
+                      <div class="design-address-row">
+                        <input
+                          id="design-address"
+                          class="design-input"
+                          type="search"
+                          placeholder="Street address, city, state or ZIP"
+                          autocomplete="street-address"
+                          required
+                        />
+                        <button type="submit" class="btn btn-primary design-btn" disabled>
+                          Find address
+                        </button>
+                      </div>
+                    </form>
+                    <p class="design-status" data-search-status role="status">
+                      Search by address or zoom in manually to find your yard.
+                    </p>
+                    <ul class="design-results" data-design-results hidden></ul>
+                    <p class="design-hint">
+                      Address lookup uses
+                      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+                    </p>
+                  </section>
+
+                  <section class="design-panel" aria-labelledby="design-sketch-heading">
+                    <h2 id="design-sketch-heading">2. Sketch your pool</h2>
+                    <div class="design-toolbar">
+                      <div class="design-controls" role="group" aria-label="Drawing mode">
+                        <button
+                          type="button"
+                          class="btn design-btn is-active"
+                          data-design-action="explore"
+                          aria-pressed="true"
+                          disabled
+                        >
+                          Explore
+                        </button>
+                        <button
+                          type="button"
+                          class="btn design-btn"
+                          data-design-action="draw"
+                          aria-pressed="false"
+                          disabled
+                        >
+                          Draw pool
+                        </button>
+                      </div>
+                      <div class="design-controls" role="group" aria-label="Map view">
+                        <button
+                          type="button"
+                          class="btn design-btn is-active"
+                          data-design-action="view-street"
+                          aria-pressed="true"
+                          disabled
+                        >
+                          Street
+                        </button>
+                        <button
+                          type="button"
+                          class="btn design-btn"
+                          data-design-action="view-satellite"
+                          aria-pressed="false"
+                          disabled
+                        >
+                          Satellite
+                        </button>
+                      </div>
+                    </div>
+                    <p class="design-hint" id="design-map-hint" aria-live="polite">
+                      Find your yard, then select Draw pool.
+                    </p>
+                    <div class="design-map-wrap">
+                      <div
+                        class="design-map"
+                        id="design-map"
+                        role="region"
+                        aria-label="Pool design map"
+                        aria-describedby="design-map-hint"
+                      ></div>
+                      <span class="design-map-crosshair" aria-hidden="true"></span>
+                    </div>
+                    <div class="design-toolbar">
+                      <p class="design-status" data-sketch-status role="status">
+                        No corners placed
+                      </p>
+                      <div class="design-controls" role="group" aria-label="Sketch actions">
+                        <button
+                          type="button"
+                          class="btn design-btn"
+                          data-design-action="undo"
+                          disabled
+                        >
+                          Undo
+                        </button>
+                        <button
+                          type="button"
+                          class="btn design-btn"
+                          data-design-action="clear"
+                          disabled
+                        >
+                          Clear sketch
+                        </button>
+                      </div>
+                    </div>
+                    <p class="design-hint">
+                      Use this sketch to share ideas. A site visit is needed to confirm placement
+                      and dimensions.
+                    </p>
+                  </section>
+
+                  <section class="design-panel" aria-labelledby="design-share-heading">
+                    <h2 id="design-share-heading">3. Save or share your sketch</h2>
+                    <p class="design-hint">
+                      To email your sketch to <strong>anthony@hoganpools.com</strong>, download the PNG
+                      and attach it to your email draft.
+                    </p>
+                    <p class="design-hint" data-design-native-share hidden>
+                      To share the PNG directly, select Share sketch image and choose your email app.
+                      Enter the email address above in the recipient field.
+                    </p>
+                    <details class="design-contact">
+                      <summary>Add your contact details (optional)</summary>
+                      <div class="design-contact__fields">
+                        <label class="design-label" for="design-name"
+                          >Name
+                          <input
+                            id="design-name"
+                            class="design-input"
+                            type="text"
+                            autocomplete="name"
+                          />
+                        </label>
+                        <label class="design-label" for="design-phone"
+                          >Phone
+                          <input
+                            id="design-phone"
+                            class="design-input"
+                            type="tel"
+                            autocomplete="tel"
+                          />
+                        </label>
+                        <label class="design-label" for="design-email"
+                          >Email
+                          <input
+                            id="design-email"
+                            class="design-input"
+                            type="email"
+                            autocomplete="email"
+                          />
+                        </label>
+                      </div>
+                    </details>
+                    <div class="design-controls design-share-actions">
                       <button
                         type="button"
                         class="btn btn-primary design-btn"
-                        data-design-action="search"
-                      >
-                        Find Address
-                      </button>
-                    </div>
-
-                    <p class="design-status" data-design-status>Enter an address to begin.</p>
-
-                    <label class="design-label" for="design-name">Your name</label>
-                    <input
-                      id="design-name"
-                      class="design-input"
-                      type="text"
-                      placeholder="First and last name"
-                      autocomplete="name"
-                    />
-
-                    <label class="design-label" for="design-phone">Phone number</label>
-                    <input
-                      id="design-phone"
-                      class="design-input"
-                      type="tel"
-                      placeholder="(636) 744-3242"
-                      autocomplete="tel"
-                    />
-
-                    <label class="design-label" for="design-email">Email (optional)</label>
-                    <input
-                      id="design-email"
-                      class="design-input"
-                      type="email"
-                      placeholder="you@example.com"
-                      autocomplete="email"
-                    />
-
-                    <div class="design-download-row">
-                      <button
-                        type="button"
-                        class="btn design-btn"
                         data-design-action="download-snapshot"
+                        aria-describedby="design-share-status"
+                        disabled
                       >
-                        Download Snapshot
-                      </button>
-                      <p class="design-hint">
-                        Download your map drawing first, then attach that image file to the email
-                        draft.
-                      </p>
-                    </div>
-
-                    <div class="design-actions">
-                      <button
-                        type="button"
-                        class="design-btn design-btn--send"
-                        data-design-action="send"
-                      >
-                        Send your pool drawing to us
-                      </button>
-                    </div>
-
-                    <div class="design-controls">
-                      <button type="button" class="btn design-btn" data-design-action="clear">
-                        Clear Drawing
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="design-map-wrap">
-                    <div class="design-view-controls" role="group" aria-label="Map view">
-                      <button
-                        type="button"
-                        class="btn design-btn is-active"
-                        data-design-action="view-street"
-                      >
-                        Map
+                        Download sketch
                       </button>
                       <button
                         type="button"
                         class="btn design-btn"
-                        data-design-action="view-satellite"
+                        data-design-action="open-email"
+                        aria-describedby="design-share-status"
+                        disabled
                       >
-                        Satellite
+                        Open email draft
+                      </button>
+                      <span hidden>
+                        <button
+                          type="button"
+                          class="btn design-btn"
+                          data-design-action="share-image"
+                          aria-describedby="design-share-status"
+                          disabled
+                        >
+                          Share sketch image
+                        </button>
+                      </span>
+                      <button
+                        type="button"
+                        class="btn design-btn"
+                        data-design-action="copy-message"
+                        aria-describedby="design-share-status"
+                        disabled
+                      >
+                        Copy email message
                       </button>
                     </div>
-                    <div
-                      class="design-map"
-                      id="design-map"
-                      role="application"
-                      aria-label="Pool design map"
-                    ></div>
-                  </div>
+                    <label class="design-label" data-design-message hidden>
+                      Email message
+                      <textarea class="design-input" rows="8" readonly></textarea>
+                    </label>
+                    <p class="design-status" id="design-share-status" data-design-status role="status">
+                      Place at least 3 corners to download your sketch.
+                    </p>
+                  </section>
                 </div>
               </section>
             </section>
@@ -360,6 +618,7 @@
         <address class="footer__address">325 Brightfield Trail, Ballwin, MO 63021</address>
 
                 <div class="footer__contact">
+          <a class="footer__link" href="/contact/">Contact Us</a>
           <a
             href="#"
             data-obf-tel="dGVsOisxNjM2NzQ0MzI0Mg=="
@@ -374,7 +633,7 @@
               loading="lazy"
               decoding="async" width="160" height="28" />
           </a>
-          <a href="mailto:anthony@hoganpools.com">anthony@hoganpools.com</a>
+          <span>anthony@hoganpools.com</span>
         </div>
       </div>
       <div class="footer__copyright">
@@ -384,7 +643,6 @@
       </div>
     </footer>
 
-    <script type="module" src="/js/static-page.js?v=11"></script>
-    <script type="module" src="/js/design-tool.js"></script>
+    <script type="module" src="/js/static-page.js?v=22"></script>
   </body>
 </html>

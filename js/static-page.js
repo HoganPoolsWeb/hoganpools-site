@@ -1,78 +1,15 @@
-import { initBackgroundVideo } from "./background-video.js?v=3";
+import { initBackgroundVideo } from "./background-video.js?v=5";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
 import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=2";
-import { loadRoute } from "./router.js?v=3";
+import {
+  ROUTE_ORDER, getNextRoute, getRouteDirection, getRouteFromHref, initRouteDesign,
+  isStageArrow, loadRoute, routeToPath,
+} from "./router.js?v=13";
 
 (() => {
   const HEADER_DEBUG_ENABLED = /(?:^|\?)headerdebug=1(?:&|$)/i.test(window.location.search);
-  // Restore "design" in this array when the Design page should reappear in static-page arrow navigation.
-  const ROUTE_ORDER = ["home", "process", "replastering", "gallery", "about", "faq", "financing", "careers"];
-  const PATH_ROUTES = {
-    "/": "home",
-    "/our-process/": "process",
-    "/pool-replastering/": "replastering",
-    "/gallery/": "gallery",
-    // "/design/": "design",
-    "/about-us/": "about",
-    "/faq/": "faq",
-    "/financing/": "financing",
-    "/careers/": "careers",
-  };
-  const ROUTE_PATHS = {
-    home: "/",
-    process: "/our-process/",
-    replastering: "/pool-replastering/",
-    gallery: "/gallery/",
-    // design: "/design/",
-    about: "/about-us/",
-    faq: "/faq/",
-    financing: "/financing/",
-    careers: "/careers/",
-  };
-  let currentRoute = getRouteFromLocation();
+  let currentRoute = getRouteFromHref(window.location.href);
   let isStageTransitioning = false;
-
-  function normalizePath(pathname = "/") {
-    const base = pathname.trim() || "/";
-    if (base === "/") return "/";
-    return base.endsWith("/") ? base : `${base}/`;
-  }
-
-  function getRouteFromLocation() {
-    return PATH_ROUTES[normalizePath(window.location.pathname)] || null;
-  }
-
-  function getRouteFromHref(href) {
-    try {
-      const url = new URL(href, window.location.origin);
-      if (url.origin !== window.location.origin) return null;
-      return PATH_ROUTES[normalizePath(url.pathname)] || null;
-    } catch {
-      return null;
-    }
-  }
-
-  function routeToPath(route) {
-    return ROUTE_PATHS[route] || null;
-  }
-
-  function getNextRoute(direction) {
-    const current = currentRoute || getRouteFromLocation();
-    const index = ROUTE_ORDER.indexOf(current);
-    if (index === -1) return null;
-    const nextIndex = (index + direction + ROUTE_ORDER.length) % ROUTE_ORDER.length;
-    return ROUTE_ORDER[nextIndex];
-  }
-
-  function getDirection(fromRoute, toRoute) {
-    const fromIndex = ROUTE_ORDER.indexOf(fromRoute);
-    const toIndex = ROUTE_ORDER.indexOf(toRoute);
-    if (fromIndex === -1 || toIndex === -1) return "forward";
-
-    const forwardDistance = (toIndex - fromIndex + ROUTE_ORDER.length) % ROUTE_ORDER.length;
-    const backwardDistance = (fromIndex - toIndex + ROUTE_ORDER.length) % ROUTE_ORDER.length;
-    return forwardDistance <= backwardDistance ? "forward" : "backward";
-  }
 
   function initStageVisibility() {
     const root = document.documentElement;
@@ -142,11 +79,11 @@ import { loadRoute } from "./router.js?v=3";
       if (debugNav) console.log("[nav]", "drawer binding skipped from static-page.js", window.__hoganMobileDrawerBound);
       return;
     }
-    const toggles = Array.from(document.querySelectorAll('.navtoggle[aria-controls="site-nav"], .topbar__icon--menu'));
+    const toggles = Array.from(document.querySelectorAll('.navtoggle[aria-controls="mobile-menu-drawer"], .topbar__icon--menu'));
     if (!toggles.length) return;
     window.__hoganMobileDrawerBound = "static-page.js";
 
-    const hamburgerHeaderQuery = window.matchMedia("(max-width: 919px)");
+    const hamburgerHeaderQuery = window.matchMedia("(width < 90em)");
     const compactHeaderQuery = window.matchMedia("(max-width: 470px)");
     const compactHeaderXsQuery = window.matchMedia("(max-width: 347px)");
     const header = document.getElementById("site-header");
@@ -171,14 +108,6 @@ import { loadRoute } from "./router.js?v=3";
           <div class="mobile-menu-drawer__backdrop" data-mobile-menu-close></div>
           <nav class="mobile-menu-drawer__panel" aria-label="Mobile navigation">
             <button type="button" class="mobile-menu-drawer__close" data-mobile-menu-close aria-label="Close menu">&times;</button>
-            <a href="/">Home</a>
-            <a href="/our-process/">Our Process</a>
-            <a href="/pool-replastering/">Replastering</a>
-            <a href="/gallery/">Gallery</a>
-            <a href="/about-us/">About Us</a>
-            <a href="/faq/">FAQ</a>
-            <a href="/financing/">Financing</a>
-            <a href="/careers/">Careers</a>
           </nav>
         `;
         document.body.appendChild(drawer);
@@ -211,7 +140,12 @@ import { loadRoute } from "./router.js?v=3";
 
     const openDrawer = () => {
       updateCompactClasses();
+      const panel = drawer.querySelector(".mobile-menu-drawer__panel");
+      panel.querySelectorAll("a").forEach((link) => link.remove());
+      const links = document.querySelectorAll("#site-nav a");
+      panel.append(...Array.from(links, (link) => link.cloneNode(true)));
       drawer.hidden = false;
+      panel.querySelector("[data-mobile-menu-close]").focus();
       drawer.classList.add("is-open");
       document.body.classList.add("mobile-menu-open");
       syncButtons(true);
@@ -224,8 +158,11 @@ import { loadRoute } from "./router.js?v=3";
     };
 
     const closeDrawer = (reason = "close") => {
+      if (drawer.hidden) return;
+      const restoreFocus = reason === "escape" || reason === "close-control";
       drawer.classList.remove("is-open");
       drawer.hidden = true;
+      if (restoreFocus) document.querySelector(".topbar__icon--menu")?.focus();
       document.body.classList.remove("mobile-menu-open");
       syncButtons(false);
       if (debugNav) {
@@ -457,7 +394,7 @@ import { loadRoute } from "./router.js?v=3";
       drawer.hidden = !nextOpen;
       drawer.classList.toggle("is-open", nextOpen);
       document.body.classList.toggle("mobile-menu-open", nextOpen);
-      document.querySelectorAll('.navtoggle[aria-controls="site-nav"]').forEach((toggle) => {
+      document.querySelectorAll('.navtoggle[aria-controls="mobile-menu-drawer"]').forEach((toggle) => {
         toggle.setAttribute("aria-expanded", String(nextOpen));
       });
       update();
@@ -513,6 +450,7 @@ import { loadRoute } from "./router.js?v=3";
   }
 
   function initStageControls() {
+    if (document.body.hasAttribute("data-document-navigation")) return;
     const stage = document.querySelector(".stage");
     if (!stage) return;
 
@@ -591,10 +529,8 @@ import { loadRoute } from "./router.js?v=3";
 
     const syncHeaderNavState = (route) => {
       const navLinks = Array.from(document.querySelectorAll("#site-nav a"));
-      const currentPath = routeToPath(route);
       navLinks.forEach((link) => {
-        const linkUrl = new URL(link.href, window.location.origin);
-        if (normalizePath(linkUrl.pathname) === currentPath) {
+        if (getRouteFromHref(link.href) === route) {
           link.setAttribute("aria-current", "page");
         } else {
           link.removeAttribute("aria-current");
@@ -619,7 +555,13 @@ import { loadRoute } from "./router.js?v=3";
         "slide-out-right",
         "slide-in-from-left",
         "slide-in-from-right",
-      ].forEach((className) => stageClassNames.delete(className));
+      ].forEach((className) => {
+          stageClassNames.delete(className);
+          // Keep the card offscreen while the next section and its scripts load.
+          if (stage.classList.contains("is-sliding") && stage.classList.contains(className) && className !== "is-intro") {
+            stageClassNames.add(className);
+          }
+        });
 
       if (route === "home") {
         stageClassNames.delete("stage--static");
@@ -765,6 +707,10 @@ import { loadRoute } from "./router.js?v=3";
       if (route === "process") {
         initProcessPage(stageContent || document);
       }
+      if (route === "gallery") {
+        await Promise.all([import("./gallery-project-card.js?v=7"), import("./gallery-lightbox.js?v=4")]);
+        window.initHoganPoolsGallery?.();
+      }
       currentRoute = route;
       trackSpaPageView(route, payload.seo?.title);
       return true;
@@ -774,10 +720,13 @@ import { loadRoute } from "./router.js?v=3";
       if (isStageTransitioning || !stageCard || !stageContent) return;
 
       if (prefersReducedMotion()) {
-        if (await renderRoute(route)) {
-          if (options.updateHistory !== false) {
+        setStageTransitioning(true);
+        try {
+          if (await renderRoute(route) && options.updateHistory !== false) {
             history.pushState({ route }, "", routeToPath(route));
           }
+        } finally {
+          setStageTransitioning(false);
         }
         return;
       }
@@ -817,9 +766,8 @@ import { loadRoute } from "./router.js?v=3";
     };
 
     const onStageControl = (direction) => {
-      const nextRoute = getNextRoute(direction);
-      const nextPath = routeToPath(nextRoute);
-      if (!nextPath || nextPath === normalizePath(window.location.pathname)) return;
+      const nextRoute = getNextRoute(currentRoute, direction);
+      if (!nextRoute || nextRoute === currentRoute) return;
       slideNavigate(nextRoute, direction > 0 ? "right" : "left");
     };
 
@@ -831,7 +779,7 @@ import { loadRoute } from "./router.js?v=3";
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
 
       const href = link.getAttribute("href") || "";
-      if (!href || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
 
       const route = getRouteFromHref(link.href);
       if (!route) return;
@@ -839,24 +787,22 @@ import { loadRoute } from "./router.js?v=3";
       event.preventDefault();
       if (route === currentRoute) return;
 
-      const direction = getDirection(currentRoute, route);
-      slideNavigate(route, direction === "forward" ? "right" : "left");
+      slideNavigate(route, getRouteDirection(currentRoute, route));
     };
 
     prevButton?.addEventListener("click", () => onStageControl(-1));
     nextButton?.addEventListener("click", () => onStageControl(1));
     document.addEventListener("click", onRouteLinkClick);
     document.addEventListener("keydown", (event) => {
-      if (event.target?.closest?.(".process-row__slideshow")) return;
+      if (!isStageArrow(event)) return;
       if (event.key === "ArrowLeft") onStageControl(-1);
       if (event.key === "ArrowRight") onStageControl(1);
     });
 
     window.addEventListener("popstate", () => {
-      const nextRoute = getRouteFromLocation();
+      const nextRoute = getRouteFromHref(window.location.href);
       if (!nextRoute || nextRoute === currentRoute) return;
-      const direction = getDirection(currentRoute, nextRoute);
-      slideNavigate(nextRoute, direction === "forward" ? "right" : "left", {
+      slideNavigate(nextRoute, getRouteDirection(currentRoute, nextRoute), {
         updateHistory: false,
       });
     });
@@ -869,6 +815,7 @@ import { loadRoute } from "./router.js?v=3";
     initNavToggles();
     initStageControls();
     initProcessPage(document);
+    initRouteDesign(document);
     if (HEADER_DEBUG_ENABLED) {
       applyHeaderDebugOutlines();
       renderHeaderDebugOverlay();

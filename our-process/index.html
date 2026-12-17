@@ -157,7 +157,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="stylesheet" href="/css/site.css?v=46" />
+    <link rel="stylesheet" href="/css/site.css?v=61" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -254,7 +254,7 @@
               class="topbar__icon topbar__icon--menu navtoggle navtoggle--mobile"
               type="button"
               aria-expanded="false"
-              aria-controls="site-nav"
+              aria-controls="mobile-menu-drawer"
               aria-label="Open menu"
               data-icon-toggle="true"
             >
@@ -272,7 +272,7 @@
             class="navtoggle navtoggle--inline"
             type="button"
             aria-expanded="false"
-            aria-controls="site-nav"
+            aria-controls="mobile-menu-drawer"
           >
             Menu
           </button>
@@ -282,8 +282,7 @@
             <a href="/our-process/" aria-current="page">Our Process</a>
             <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
-            <!-- Design nav link hidden for now. Restore when the Design page returns. -->
-            <!-- <a href="/design/">Design</a> -->
+            <a href="/design/">Design</a>
             <a href="/about-us/">About Us</a>
             <a href="/faq/">FAQ</a>
             <a href="/financing/">Financing</a>
@@ -348,6 +347,9 @@
                       We listen to your ideas, design a pool that fits your landscape,
                       and handle permitting before we break ground.
                     </p>
+                    <p class="process-row__summary">
+                      <a class="content-link" href="/design/">See how we design your pool</a>
+                    </p>
                     <p class="process-row__detail">
                       The journey to your dream pool starts with a detailed consultation where
                       we listen to your ideas, needs, and vision. Our team works closely with
@@ -359,7 +361,7 @@
 
 
 
-                            <div class="process-row__slideshow" aria-label="Step 1 photo slideshow">
+                            <div class="process-row__slideshow" aria-label="Consultation and design slideshow">
                               <div class="process-row__slides">
                                 <div class="process-row__slide is-active">
                                   <img src="/assets/process/step-01-a.webp" alt="Consultation and design — image 1" loading="lazy" decoding="async" width="480" height="480" />
@@ -370,6 +372,12 @@
                                 <div class="process-row__slide">
                                   <img src="/assets/process/step-01-c.webp" alt="Consultation and design — image 3" loading="lazy" decoding="async" width="480" height="480" />
                                 </div>
+                                <div class="process-row__slide">
+                                  <img src="/assets/img-webp/cad-pool-concept-2-preview.webp" alt="Wide rendering of the backyard with the house, pool, and patio." loading="lazy" decoding="async" width="1280" height="720" />
+                                </div>
+                                <div class="process-row__slide">
+                                  <img src="/assets/img-webp/cad-pool-concept-3-preview.webp" alt="Pool rendering from across the patio, showing the raised wall." loading="lazy" decoding="async" width="1280" height="720" />
+                                </div>
                               </div>
 
                               <!-- Dot indicators -->
@@ -377,6 +385,8 @@
                                 <button class="process-row__dot is-active" role="tab" aria-selected="true" aria-label="Slide 1"></button>
                                 <button class="process-row__dot" role="tab" aria-selected="false" aria-label="Slide 2"></button>
                                 <button class="process-row__dot" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+                                <button class="process-row__dot" role="tab" aria-selected="false" aria-label="Slide 4"></button>
+                                <button class="process-row__dot" role="tab" aria-selected="false" aria-label="Slide 5"></button>
                               </div>
                             </div>
 
@@ -697,7 +707,7 @@
                   class="process-cta process-cta--primary obf-phone-link"
                   aria-label="Call Hogan Pools"
                 >
-                  <span class="obf-phone-icon" aria-hidden="true">📞 Contact Us</span>
+                  <span class="obf-phone-icon" aria-hidden="true">📞 Call Hogan Pools</span>
                 </a>
                 <p class="service-cta__alt">
                   Prefer email? Write to
@@ -719,6 +729,7 @@
                 <address class="footer__address">325 Brightfield Trail, Ballwin, MO 63021</address>
 
                 <div class="footer__contact">
+                  <a class="footer__link" href="/contact/">Contact Us</a>
                   <a class="footer__link" href="tel:+16367443242"> ☎ Call us: (636) 744-3242 </a>
 
                   <a class="footer__link" href="mailto:anthony@hoganpools.com">
@@ -732,6 +743,6 @@
       </div>
     </main>
 
-    <script type="module" src="/js/static-page.js?v=11"></script>
+    <script type="module" src="/js/static-page.js?v=22"></script>
   </body>
 </html>

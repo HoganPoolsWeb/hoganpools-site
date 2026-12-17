@@ -3,10 +3,13 @@ import {
   initBackgroundVideo,
   retryBackgroundVideoPlayback,
   startBackgroundVideo,
-} from "./background-video.js?v=3";
+} from "./background-video.js?v=5";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
 import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=2";
-import { getRouteFromHref, getRouteFromLocation, loadRoute, routeToPath } from "./router.js?v=3";
+import {
+  getNextRoute, getRouteDirection, getRouteFromHref, getRouteFromLocation,
+  isStageArrow, loadRoute, routeToPath,
+} from "./router.js?v=13";
 
 const app = document.getElementById("app");
 const siteHeader = document.getElementById("site-header");
@@ -15,14 +18,10 @@ const stageCard = document.querySelector(".stage__card");
 const prevButton = document.querySelector(".stage__control--left");
 const nextButton = document.querySelector(".stage__control--right");
 
-// Restore "design" in this array when the Design page should reappear in SPA arrow navigation.
-const ROUTE_ORDER = ["home", "process", "replastering", "gallery", "about", "faq", "financing", "careers"];
-
 let cleanupHomeTestimonialsMobileRotator = null;
 let galleryLightboxModulePromise = null;
 let galleryProjectCardModulePromise = null;
 let hearthLoaderModulePromise = null;
-// let designToolModulePromise = null;
 function ensureMetaByName(name) {
   let tag = document.head.querySelector(`meta[name="${name}"]`);
   if (!tag) {
@@ -147,7 +146,7 @@ async function initializeGalleryProjectCards(root = app || document) {
   if (!cards.length) return;
 
   if (!galleryProjectCardModulePromise) {
-    galleryProjectCardModulePromise = import("./gallery-project-card.js");
+    galleryProjectCardModulePromise = import("./gallery-project-card.js?v=7");
   }
 
   await galleryProjectCardModulePromise;
@@ -159,10 +158,10 @@ async function initializeGalleryProjectCards(root = app || document) {
 async function ensureRouteAssets(route) {
   if (route === "gallery") {
     if (!galleryLightboxModulePromise) {
-      galleryLightboxModulePromise = import("./gallery-lightbox.js");
+      galleryLightboxModulePromise = import("./gallery-lightbox.js?v=4");
     }
     if (!galleryProjectCardModulePromise) {
-      galleryProjectCardModulePromise = import("./gallery-project-card.js");
+      galleryProjectCardModulePromise = import("./gallery-project-card.js?v=7");
     }
     await Promise.all([galleryLightboxModulePromise, galleryProjectCardModulePromise]);
   }
@@ -174,19 +173,10 @@ async function ensureRouteAssets(route) {
     await hearthLoaderModulePromise;
   }
 
-  /*
-  if (route === "design") {
-    if (!designToolModulePromise) {
-      designToolModulePromise = import("./design-tool.js");
-    }
-    await designToolModulePromise;
-  }
-  */
 }
 
 function syncRouteBodyClasses(route) {
   document.body.classList.toggle("is-home", route === "home");
-  // document.body.classList.toggle("is-design", route === "design");
 }
 
 function syncHeaderNavState(route) {
@@ -219,7 +209,13 @@ function syncStageShell(route, shell = {}) {
     "slide-out-right",
     "slide-in-from-left",
     "slide-in-from-right",
-  ].forEach((className) => stageClassNames.delete(className));
+  ].forEach((className) => {
+      stageClassNames.delete(className);
+      // Keep the card offscreen while the next section and its scripts load.
+      if (stage.classList.contains("is-sliding") && stage.classList.contains(className) && className !== "is-intro") {
+        stageClassNames.add(className);
+      }
+    });
 
   if (route === "home") {
     stageClassNames.delete("stage--static");
@@ -357,7 +353,7 @@ function bindHeaderPressFeedback(root = siteHeader) {
   root.dataset.pressFeedbackBound = "true";
 
   const pressableButtons = Array.from(root.querySelectorAll(".topbar__icon, .navtoggle"))
-    .filter((button) => button.getAttribute("aria-controls") !== "site-nav");
+    .filter((button) => button.getAttribute("aria-controls") !== "mobile-menu-drawer");
   const desktopPressQuery = window.matchMedia?.("(min-width: 821px) and (hover: hover) and (pointer: fine)");
 
   pressableButtons.forEach((button) => {
@@ -454,7 +450,7 @@ async function injectPartials() {
   bindHeaderPressFeedback(siteHeader);
 
   // Wire isolated mobile drawer. Desktop nav stays on #site-nav.
-  const navToggles = Array.from(document.querySelectorAll('.navtoggle[aria-controls="site-nav"], .topbar__icon--menu'));
+  const navToggles = Array.from(document.querySelectorAll('.navtoggle[aria-controls="mobile-menu-drawer"], .topbar__icon--menu'));
   if (navToggles.length) {
     const debugNav = window.location.search.includes("navdebug=1");
     if (window.__hoganMobileDrawerBound) {
@@ -462,7 +458,7 @@ async function injectPartials() {
     } else {
       window.__hoganMobileDrawerBound = "app.js";
 
-      const hamburgerHeaderQuery = window.matchMedia("(max-width: 919px)");
+      const hamburgerHeaderQuery = window.matchMedia("(width < 90em)");
       const compactHeaderQuery = window.matchMedia("(max-width: 470px)");
       const compactHeaderXsQuery = window.matchMedia("(max-width: 347px)");
 
@@ -485,14 +481,6 @@ async function injectPartials() {
           <div class="mobile-menu-drawer__backdrop" data-mobile-menu-close></div>
           <nav class="mobile-menu-drawer__panel" aria-label="Mobile navigation">
             <button type="button" class="mobile-menu-drawer__close" data-mobile-menu-close aria-label="Close menu">&times;</button>
-            <a href="/">Home</a>
-            <a href="/our-process/">Our Process</a>
-            <a href="/pool-replastering/">Replastering</a>
-            <a href="/gallery/">Gallery</a>
-            <a href="/about-us/">About Us</a>
-            <a href="/faq/">FAQ</a>
-            <a href="/financing/">Financing</a>
-            <a href="/careers/">Careers</a>
           </nav>
         `;
         document.body.appendChild(drawer);
@@ -527,7 +515,12 @@ async function injectPartials() {
 
     const openDrawer = () => {
       updateCompactClasses();
+      const panel = drawer.querySelector(".mobile-menu-drawer__panel");
+      panel.querySelectorAll("a").forEach((link) => link.remove());
+      const links = document.querySelectorAll("#site-nav a");
+      panel.append(...Array.from(links, (link) => link.cloneNode(true)));
       drawer.hidden = false;
+      panel.querySelector("[data-mobile-menu-close]").focus();
       drawer.classList.add("is-open");
       document.body.classList.add("mobile-menu-open");
       syncNavToggleState(true);
@@ -540,8 +533,11 @@ async function injectPartials() {
     };
 
     const closeDrawer = (reason = "close") => {
+      if (drawer.hidden) return;
+      const restoreFocus = reason === "escape" || reason === "close-control";
       drawer.classList.remove("is-open");
       drawer.hidden = true;
+      if (restoreFocus) document.querySelector(".topbar__icon--menu")?.focus();
       document.body.classList.remove("mobile-menu-open");
       syncNavToggleState(false);
       if (debugNav) {
@@ -660,21 +656,6 @@ function syncDeferredHomeHeroContent(route, root = document) {
   revealDeferredHomeHeroContent(root);
 }
 
-function getNextRoute(direction) {
-  const current = getRouteFromLocation();
-  const index = ROUTE_ORDER.indexOf(current);
-  const nextIndex = (index + direction + ROUTE_ORDER.length) % ROUTE_ORDER.length;
-  return ROUTE_ORDER[nextIndex];
-}
-
-function getDirection(fromRoute, toRoute) {
-  const fromIndex = ROUTE_ORDER.indexOf(fromRoute);
-  const toIndex = ROUTE_ORDER.indexOf(toRoute);
-  if (fromIndex === -1 || toIndex === -1) return "forward";
-  if (fromIndex === toIndex) return "forward";
-  return toIndex > fromIndex ? "forward" : "backward";
-}
-
 let currentRoute = getRouteFromLocation();
 let isTransitioning = false;
 
@@ -701,6 +682,7 @@ async function renderRouteIntoCurrent(route, options = {}) {
   initObfuscatedPhoneLinks(document);
   initBackgroundVideo(document);
   if (route === "gallery") {
+    window.initHoganPoolsGallery?.();
     await initializeGalleryProjectCards(app || document);
   }
   if (route === "process") {
@@ -710,13 +692,6 @@ async function renderRouteIntoCurrent(route, options = {}) {
   if (route === "financing") {
     window.initHearthCalculator?.();
   }
-  /*
-  if (route === "design") {
-    designToolModulePromise?.then((module) => {
-      module.initDesignTool?.(app || document);
-    });
-  }
-  */
   currentRoute = route;
   syncHeaderHeight();
   syncDeferredHomeHeroContent(route, app || document);
@@ -769,13 +744,18 @@ function waitForCardTransformEnd() {
   });
 }
 
-async function slideCardNavigate(route, dir) {
+async function slideCardNavigate(route, dir, options = {}) {
   if (isTransitioning) return;
   if (!stage || !stageCard) return;
 
   if (prefersReducedMotion()) {
-    await renderRouteIntoCurrent(route);
-    history.pushState({ route }, "", routeToPath(route));
+    setStageTransitioning(true);
+    try {
+      await renderRouteIntoCurrent(route);
+      if (options.updateHistory !== false) history.pushState({ route }, "", routeToPath(route));
+    } finally {
+      setStageTransitioning(false);
+    }
     return;
   }
 
@@ -793,45 +773,10 @@ async function slideCardNavigate(route, dir) {
 
     await waitForCardTransformEnd();
 
-    // Apply route-scoped body classes BEFORE injecting new HTML so page-specific
-    // padding (e.g. Gunite) is correct on first paint during the transition.
-    syncRouteBodyClasses(route);
-    await ensureRouteAssets(route);
-    cleanupProcessPage();
-    const payload = await loadRoute(route, app);
-    resetStageScrollPosition();
-    syncStageShell(route, payload?.shell);
-    syncHeaderNavState(route);
-    updateSeoForRoute(payload?.seo, route);
-    initObfuscatedPhoneLinks(document);
-    initBackgroundVideo(document);
-    if (route === "gallery") {
-      await initializeGalleryProjectCards(app || document);
-    }
-    if (route === "process") {
-      initProcessPage(app || document);
-    }
-    if (route === "financing") {
-      window.initHearthCalculator?.();
-    }
-    /*
-    if (route === "design") {
-      designToolModulePromise?.then((module) => {
-        module.initDesignTool?.(app || document);
-      });
-    }
-    */
-    currentRoute = route;
-    history.pushState({ route }, "", routeToPath(route));
-    trackSpaPageView(route, payload?.seo?.title);
-    syncHeaderHeight();
-    syncDeferredHomeHeroContent(route, app || document);
-    ensureHomeTestimonialsMarqueeClone(app || document);
-    applyTestimonialSizing(app || document);
-    updateHomeFitScale();
-    initHomeTestimonialsMobileRotator();
+    await renderRouteIntoCurrent(route);
+    if (options.updateHistory !== false) history.pushState({ route }, "", routeToPath(route));
 
-    stage.classList.add("stage-prep");
+    stage.classList.add("is-sliding", "stage-prep");
     stage.classList.remove(slideOutClass);
     stage.classList.add(slideInClass);
     stageCard.getBoundingClientRect();
@@ -846,17 +791,13 @@ async function slideCardNavigate(route, dir) {
   }
 }
 
-async function navigate(route) {
-  await renderRouteIntoCurrent(route);
-}
-
 function onNavClick(e) {
   const a = e.target.closest("a");
   if (!a) return;
 if (a.pathname.startsWith("/privacy-policy/")) {
   return;
 }
-  if (a.hasAttribute("download")) return;
+  if (a.hasAttribute("download") || a.getAttribute("href")?.startsWith("#")) return;
   if (a.target && a.target.toLowerCase() === "_blank") return;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
@@ -878,12 +819,11 @@ if (a.pathname.startsWith("/privacy-policy/")) {
   }
 
   if (route === currentRoute) return;
-  const direction = getDirection(currentRoute, route);
-  slideCardNavigate(route, direction === "forward" ? "right" : "left");
+  slideCardNavigate(route, getRouteDirection(currentRoute, route));
 }
 
 function onStageControl(direction) {
-  const next = getNextRoute(direction);
+  const next = getNextRoute(currentRoute, direction);
   if (next === currentRoute) return;
   slideCardNavigate(next, direction > 0 ? "right" : "left");
 }
@@ -975,7 +915,7 @@ async function boot() {
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.target?.closest?.(".process-row__slideshow")) return;
+    if (!isStageArrow(e)) return;
     if (e.key === "ArrowLeft") onStageControl(-1);
     if (e.key === "ArrowRight") onStageControl(1);
   });
@@ -1003,7 +943,9 @@ async function boot() {
   // Browser history navigation
   window.addEventListener("popstate", async () => {
     const nextRoute = getRouteFromLocation();
-    await navigate(nextRoute);
+    if (nextRoute !== currentRoute) {
+      await slideCardNavigate(nextRoute, getRouteDirection(currentRoute, nextRoute), { updateHistory: false });
+    }
   });
 }
 

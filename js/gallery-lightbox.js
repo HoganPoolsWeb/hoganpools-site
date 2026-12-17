@@ -1,4 +1,5 @@
 (() => {
+  if (window.initHoganPoolsGallery) return;
   const isMobileViewport = () => window.matchMedia?.('(max-width: 820px)')?.matches;
   const parser = new DOMParser();
   let activeSetup = null;
@@ -45,7 +46,7 @@
     });
 
     window.addEventListener('popstate', () => {
-      if (!activeSetup) return;
+      if (!activeSetup?.isConnected()) return;
 
       const params = new URLSearchParams(window.location.search);
       const projectId = params.get('project');
@@ -175,10 +176,12 @@
       }
     };
     activeSetup = {
+      overlay,
       openProject,
       closeProject,
       hasProject: (projectId) => Boolean(getProjectLink(projectId)),
-      isOpen: () => overlay.classList.contains('is-open'),
+      isOpen: () => overlay.isConnected && overlay.classList.contains('is-open'),
+      isConnected: () => overlay.isConnected,
     };
 
     if (overlay.dataset.lightboxBound !== 'true') {
@@ -212,16 +215,12 @@
     const grid = document.querySelector('.gallery-full .gallery-grid');
 
     if (overlay && modal && content && grid) {
-      setup({ overlay, modal, content, closeBtn, grid });
+      if (activeSetup?.overlay !== overlay) setup({ overlay, modal, content, closeBtn, grid });
       return true;
     }
     return false;
   };
 
-  if (!tryInit()) {
-    const mo = new MutationObserver((mutations, observer) => {
-      if (tryInit()) observer.disconnect();
-    });
-    mo.observe(document.documentElement, { childList: true, subtree: true });
-  }
+  window.initHoganPoolsGallery = tryInit;
+  tryInit();
 })();

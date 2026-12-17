@@ -1,43 +1,21 @@
-// /js/router.js
-export const ROUTES = {
-  home: "home",
-  process: "process",
-  replastering: "replastering",
-  gallery: "gallery",
-  // design: "design",
-  about: "about",
-  faq: "faq",
-  financing: "financing",
-  careers: "careers",
-};
-
+// Keep the URL map in the same order as the main navigation.
 const ROUTE_PATHS = {
   home: "/",
   process: "/our-process/",
   replastering: "/pool-replastering/",
   gallery: "/gallery/",
-  // design: "/design/",
+  design: "/design/",
   about: "/about-us/",
   faq: "/faq/",
   financing: "/financing/",
   careers: "/careers/",
 };
 
-const PATH_ROUTES = {
-  "/": "home",
-  "/our-process/": "process",
-  "/pool-replastering/": "replastering",
-  "/gallery/": "gallery",
-  // "/design/": "design",
-  "/about-us/": "about",
-  "/faq/": "faq",
-  "/financing/": "financing",
-  "/careers/": "careers",
-};
+export const ROUTE_ORDER = Object.keys(ROUTE_PATHS);
+const PATH_ROUTES = new Map(Object.entries(ROUTE_PATHS).map(([route, path]) => [path, route]));
 
 function normalizePath(pathname = "/") {
   const base = pathname.trim() || "/";
-  if (base === "/") return "/";
   return base.endsWith("/") ? base : `${base}/`;
 }
 
@@ -45,21 +23,39 @@ export function routeToPath(route) {
   return ROUTE_PATHS[route] || "/";
 }
 
+export function getNextRoute(current, direction) {
+  const index = ROUTE_ORDER.indexOf(current);
+  if (index === -1) return null;
+  return ROUTE_ORDER[(index + direction + ROUTE_ORDER.length) % ROUTE_ORDER.length];
+}
+
+export function getRouteDirection(from, to) {
+  return ROUTE_ORDER.indexOf(to) < ROUTE_ORDER.indexOf(from) ? "left" : "right";
+}
+
 export function getRouteFromHref(href) {
   try {
-    const u = new URL(href, window.location.origin);
-    if (u.origin !== window.location.origin) return null;
-    return PATH_ROUTES[normalizePath(u.pathname)] || null;
+    const url = new URL(href, window.location.origin);
+    if (url.origin !== window.location.origin) return null;
+    return PATH_ROUTES.get(normalizePath(url.pathname)) || null;
   } catch {
     return null;
   }
 }
 
+export function isStageArrow(event) {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+  if (document.body.matches(".lightbox-open, .mobile-menu-open")) return false;
+  return !event.target?.closest?.(
+    "input, textarea, select, [contenteditable], dialog, #design-map, .process-row__slideshow",
+  );
+}
+
 export function getRouteFromLocation() {
   const hash = (location.hash || "").replace(/^#/, "");
-  if (ROUTES[hash]) return hash;
+  if (ROUTE_ORDER.includes(hash)) return hash;
 
-  const byPath = PATH_ROUTES[normalizePath(location.pathname)];
+  const byPath = PATH_ROUTES.get(normalizePath(location.pathname));
   if (byPath) return byPath;
 
   return "home";
@@ -108,6 +104,18 @@ function getRouteShell(doc, contentRoot) {
   };
 }
 
+let designModule;
+let designImport;
+
+export function initRouteDesign(root = document) {
+  const design = root.querySelector("[data-design-root]");
+  if (!design) return;
+  designImport ??= import("./design-tool.js?v=12").then((module) => (designModule = module));
+  designImport.then((module) => {
+    if (design.isConnected) module.initDesignTool(design);
+  });
+}
+
 export async function loadRoute(route, mountEl, options = {}) {
   const url = routeToPath(route);
   const targetEl = mountEl || document.getElementById("app");
@@ -124,6 +132,7 @@ export async function loadRoute(route, mountEl, options = {}) {
   }
 
   const res = await fetch(url, { cache: "no-store" });
+  designModule?.cleanupDesignTool(targetEl?.querySelector("[data-design-root]"));
   if (!res.ok) {
     if (targetEl) {
       targetEl.innerHTML = `<div class="container"><h1>Not found</h1><p>Missing: ${url}</p></div>`;
@@ -145,6 +154,7 @@ export async function loadRoute(route, mountEl, options = {}) {
 
   if (targetEl) {
     targetEl.innerHTML = contentRoot.innerHTML;
+    initRouteDesign(targetEl);
   }
 
   return {

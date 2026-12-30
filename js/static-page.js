@@ -1,4 +1,4 @@
-import { initBackgroundVideo } from "./background-video.js?v=8";
+import { initBackgroundVideo } from "./background-video.js?v=9";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
 import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=3";
 import {

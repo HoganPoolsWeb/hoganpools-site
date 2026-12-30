@@ -1,5 +1,5 @@
-const BG_VIDEO_BASELINE_SRC = "/assets/video/water720p-baseline.mp4?v=2";
-const BG_VIDEO_DEFAULT_SRC = "/assets/video/water720p.mp4?v=2";
+const BG_VIDEO_BASELINE_SRC = "/assets/video/water720p-baseline.mp4?v=3";
+const BG_VIDEO_DEFAULT_SRC = "/assets/video/water720p.mp4?v=3";
 const BG_VIDEO_QUERY = "(prefers-reduced-motion: no-preference)";
 const READY_TIMEOUT_MS = 3000;
 const WATCHDOG_MS = 3000;

@@ -70,7 +70,7 @@ html.bg-ready .stage__control {
   overflow: clip;
   overscroll-behavior: none;
   background:
-    url("/assets/img-webp/img-bg-poster-full-jpg-1440.webp") center / cover no-repeat,
+    url("/assets/img-webp/img-bg-poster-full-jpg-1440.webp?v=3") center / cover no-repeat,
     #081d30;
 }
 

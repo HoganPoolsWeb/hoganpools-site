@@ -3,7 +3,7 @@ import {
   initBackgroundVideo,
   retryBackgroundVideoPlayback,
   startBackgroundVideo,
-} from "./background-video.js?v=6";
+} from "./background-video.js?v=8";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
 import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=3";
 import {

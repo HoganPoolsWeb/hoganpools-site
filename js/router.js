@@ -5,6 +5,7 @@ const ROUTE_PATHS = {
   replastering: "/pool-replastering/",
   gallery: "/gallery/",
   design: "/design/",
+  styling: "/styling/",
   about: "/about-us/",
   faq: "/faq/",
   financing: "/financing/",

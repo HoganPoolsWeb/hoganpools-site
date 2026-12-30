@@ -4,10 +4,10 @@ const BG_VIDEO_QUERY = "(prefers-reduced-motion: no-preference)";
 const READY_TIMEOUT_MS = 3000;
 const WATCHDOG_MS = 3000;
 
-const HERO_READY_EVENTS = ["suspend", "error", "emptied"];
+const DESKTOP_HERO_QUERY = "(min-width: 821px) and (min-height: 501px)";
 
 const videoStates = new WeakMap();
-const heroesWaitedOn = new WeakSet();
+const homeHeroStates = new WeakMap();
 let lifecycleListenersBound = false;
 let pageLoadWaitBound = false;
 let responsiveModeListenerBound = false;
@@ -158,26 +158,79 @@ function deferUntilPageLoaded(video) {
   return true;
 }
 
-// On the homepage, hold the decorative background until the hero video stops downloading. On a ~3 Mbps
-// link the two downloads competing delayed the hero's start from about 1s to 8s and then kept stalling it.
-// Only applies before the background has loaded anything.
-function deferUntilHeroReady(video) {
-  if (video.readyState > HTMLMediaElement.HAVE_NOTHING) return false;
+function shouldPlayHomeHero() {
+  const connectionType = navigator.connection?.effectiveType;
+  return shouldUseBackgroundVideo() && !["slow-2g", "2g", "3g"].includes(connectionType);
+}
 
-  const hero = document.querySelector(".home-hero-media__video");
-  if (!hero || hero.error || hero.networkState !== HTMLMediaElement.NETWORK_LOADING) return false;
+async function startHomeHero(hero, poster, state) {
+  const { signal } = state.controller;
+  const finish = () => {
+    if (signal.aborted || !state.waiting) return;
+    state.waiting = false;
+    if (hero.isConnected) initBackgroundVideo(document, { attemptPlayback: true });
+  };
+  const finishWhenBuffered = () => {
+    if (hero.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+        hero.networkState === HTMLMediaElement.NETWORK_IDLE) finish();
+  };
+  const handleFailure = () => {
+    poster.hidden = false;
+    finish();
+  };
 
-  if (!heroesWaitedOn.has(hero)) {
-    heroesWaitedOn.add(hero);
-    const resume = (event) => {
-      if (event.type === "suspend" && hero.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
-      HERO_READY_EVENTS.forEach((eventName) => hero.removeEventListener(eventName, resume, true));
-      initBackgroundVideo(document, { attemptPlayback: true });
-    };
-    // Capture so errors fired at the hero's <source> elements are seen too.
-    HERO_READY_EVENTS.forEach((eventName) => hero.addEventListener(eventName, resume, true));
+  // A route inserted after window.load still needs time to decode and paint its poster.
+  await poster.decode?.().catch(() => {});
+  await new Promise((resolve) => {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(resolve));
+  });
+  if (signal.aborted || !hero.isConnected || !shouldPlayHomeHero()) {
+    finish();
+    return;
   }
-  return true;
+
+  hero.addEventListener("suspend", finishWhenBuffered, { signal });
+  hero.addEventListener("error", handleFailure, { once: true, signal });
+  const useDesktop = window.matchMedia(DESKTOP_HERO_QUERY).matches;
+  hero.src = useDesktop ? hero.dataset.desktopSrc : hero.dataset.mobileSrc;
+
+  try {
+    await hero.play();
+    if (signal.aborted || !hero.isConnected) return;
+    poster.hidden = true;
+    finishWhenBuffered();
+  } catch {
+    if (!signal.aborted) handleFailure();
+  }
+}
+
+// Start the homepage hero after the page load and give it priority over the decorative loop.
+function deferUntilHeroReady(video) {
+  const hero = document.querySelector(".home-hero-media__video[data-mobile-src]");
+  const poster = hero?.parentElement.querySelector(".home-hero-media__poster");
+  if (!hero || !poster || !shouldPlayHomeHero()) return false;
+
+  let state = homeHeroStates.get(hero);
+  if (!state) {
+    state = { waiting: true, controller: new AbortController() };
+    homeHeroStates.set(hero, state);
+    startHomeHero(hero, poster, state);
+  }
+  return state.waiting && video.readyState === HTMLMediaElement.HAVE_NOTHING;
+}
+
+function stopHomeHero() {
+  const hero = document.querySelector(".home-hero-media__video");
+  const state = hero && homeHeroStates.get(hero);
+  if (!state) return;
+
+  state.controller.abort();
+  homeHeroStates.delete(hero);
+  hero.parentElement.querySelector(".home-hero-media__poster").hidden = false;
+  if (hero.hasAttribute("src")) {
+    hero.removeAttribute("src");
+    hero.load();
+  }
 }
 
 function reveal(video) {
@@ -337,6 +390,7 @@ function bindResponsiveModeListener() {
       return;
     }
 
+    stopHomeHero();
     const video = document.querySelector(".bg__video");
     if (video) {
       const state = getState(video);

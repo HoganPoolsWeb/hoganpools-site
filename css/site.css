@@ -539,6 +539,15 @@ a:where([href]):focus-visible {
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand:is(:hover, :focus-visible, :active) {
+  background-color: transparent;
+}
+
+.brand:is(:hover, :active):not(:focus-visible) {
+  outline-color: transparent;
 }
 
 .brand__logo {
@@ -578,7 +587,7 @@ a:where([href]):focus-visible {
   }
 }
 
-@media (min-width: 821px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .brand:not(.is-press-cooldown):hover .brand__logo,
   .brand:not(.is-press-cooldown):focus-visible .brand__logo {
     animation: brand-logo-wave 820ms ease-in-out 1;
@@ -888,6 +897,12 @@ a:where([href]):focus-visible {
   width: 100%;
 }
 
+@media (min-width: 821px) {
+  .home-hero-media__media {
+    max-height: clamp(220px, calc(100svh - 340px), 60svh);
+  }
+}
+
 .home-hero-media__media img,
 .home-hero-media__media video {
   position: absolute;
@@ -944,6 +959,8 @@ a:where([href]):focus-visible {
 
 .home-hero-media__title {
   font-size: clamp(1.2rem, 1.2vw, 2.1rem);
+  font-weight: 650;
+  line-height: 1.25;
   margin: 0 0 6px;
   color: #fff;
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.62);
@@ -972,6 +989,14 @@ a:where([href]):focus-visible {
   margin: 0;
   color: rgba(235, 245, 255, 0.85);
   line-height: 1.6;
+}
+
+.home-hero-lead .home-intro__copy {
+  max-width: 70ch;
+}
+
+.home-hero-lead .home-cta {
+  text-decoration: none;
 }
 
 .home-intro__bullets {
@@ -4007,6 +4032,36 @@ body.gallery-full .gallery-grid {
    Gallery project cards
    ========================= */
 
+.gallery-project-document {
+  overflow-y: auto;
+}
+
+.gallery-project-page {
+  height: auto;
+  overflow: visible;
+  background: var(--navy2);
+  color: var(--on-dark);
+  --link-highlight-color: #fff;
+  --link-highlight-fill: rgba(175, 226, 255, 0.13);
+  --link-highlight-ring: #afe2ff;
+}
+
+.gallery-project-page__main {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.gallery-project-page .gallery-project-card__hero {
+  position: relative;
+  height: clamp(220px, 58svh, 680px);
+  min-height: 0;
+}
+
+.gallery-project-page__back {
+  margin: 0;
+  padding: 0 clamp(12px, 4vw, 36px) 32px;
+}
+
 .gallery-project-overlay {
   position: fixed;
   inset: 0;
@@ -4028,7 +4083,7 @@ body.gallery-full .gallery-grid {
   display: flex;
   flex-direction: column;
   width: min(1180px, 96vw);
-  max-height: 90vh;
+  max-height: min(90vh, 100%);
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(8, 24, 40, 0.92);
@@ -4066,6 +4121,11 @@ body.gallery-full .gallery-grid {
   overscroll-behavior: contain;
 }
 
+.gallery-project-modal__content:focus-visible {
+  outline: 2px solid #afe2ff;
+  outline-offset: -3px;
+}
+
 .gallery-project-modal__close {
   position: absolute;
   top: 14px;
@@ -4090,6 +4150,7 @@ body.gallery-full .gallery-grid {
 }
 
 .gallery-project-card {
+  --gallery-card-gutter: 36px;
   display: flex;
   flex-direction: column;
 }
@@ -4114,6 +4175,10 @@ body.gallery-full .gallery-grid {
   padding: 28px 36px 30px;
   display: grid;
   gap: 18px;
+}
+
+.gallery-project-card__photos .gallery-project-card__grid {
+  margin: 28px var(--gallery-card-gutter) 0;
 }
 
 .gallery-project-card__hero img {
@@ -4245,13 +4310,29 @@ body.gallery-full .gallery-grid {
   font-weight: 700;
 }
 
-.gallery-project-card h2 {
-  margin: -10px 0 0;
-  color: #fff;
-  font-size: clamp(2rem, 4vw, 3.15rem);
-  line-height: 1;
-  z-index: 3;
-  padding-left: 80px;
+.gallery-project-card__case-study {
+  max-width: 68ch;
+  margin: 24px var(--gallery-card-gutter) 30px;
+  padding-top: clamp(16px, 3vw, 28px);
+  border-top: 1px solid rgba(175, 226, 255, 0.24);
+}
+
+.gallery-project-card__case-study h2 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  line-height: 1.2;
+}
+
+.gallery-project-card__case-study time {
+  display: block;
+  margin-top: 8px;
+  color: #d3ecff;
+  font-size: 0.875rem;
+}
+
+.gallery-project-card__case-study p {
+  margin: 0.8em 0 0;
+  line-height: 1.6;
 }
 
 .gallery-project-card__grid {
@@ -4353,7 +4434,7 @@ body.lightbox-open {
 
   .gallery-project-modal {
     width: 100%;
-    max-height: calc(100svh - 16px);
+    max-height: 100%;
   }
 
   .gallery-project-modal__close {
@@ -4362,6 +4443,7 @@ body.lightbox-open {
   }
 
   .gallery-project-card {
+    --gallery-card-gutter: 12px;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -4395,6 +4477,14 @@ body.lightbox-open {
   .gallery-project-card__body {
     padding: 14px 12px calc(88px + env(safe-area-inset-bottom, 0px));
     gap: 12px;
+  }
+
+  .gallery-project-card__photos .gallery-project-card__grid {
+    margin-top: 14px;
+  }
+
+  .gallery-project-card__case-study {
+    margin-block: 18px 24px;
   }
 
   .gallery-project-card__grid {

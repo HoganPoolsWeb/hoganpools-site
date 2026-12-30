@@ -141,7 +141,7 @@
       imagesrcset="/assets/img-webp/img-bg-poster-full-jpg-1440.webp 1440w"
       imagesizes="100vw"
     />
-    <link rel="stylesheet" href="/css/site.css?v=78" />
+    <link rel="stylesheet" href="/css/site.css?v=80" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -152,7 +152,7 @@
         sizes="100vw"
         fetchpriority="high"
         alt="" width="1440" height="810" />
-      <!-- No autoplay/preload here: background-video.js starts it once the page has loaded and the hero video stops downloading. -->
+      <!-- background-video.js gives the page images and homepage hero priority over this loop. -->
       <video
         class="bg__video"
         muted
@@ -269,6 +269,7 @@
             <a href="/pool-replastering/">Replastering</a>
             <a href="/gallery/">Gallery</a>
             <a href="/design/">Design</a>
+            <a href="/styling/">Styling</a>
             <a href="/about-us/">About Us</a>
             <a href="/faq/">FAQ</a>
             <a href="/financing/">Financing</a>
@@ -296,35 +297,18 @@
                 <div class="home-hero-media__media">
                   <video
                     class="home-hero-media__video"
-                    autoplay
+                    aria-hidden="true"
                     muted
                     loop
                     playsinline
-                    preload="metadata"
-                    poster="/assets/hero/hero-hero_first_frame-jpg-1440.webp"
+                    preload="none"
+                    data-desktop-src="/assets/video/homeherovideo.mp4"
+                    data-mobile-src="/assets/video/homeherovideo-mobile.mp4"
                     width="1440"
                     height="810"
-                  >
-                    <source
-                      src="/assets/video/homeherovideo.mp4"
-                      type="video/mp4"
-                      media="(min-width: 821px) and (min-height: 501px) and (prefers-reduced-motion: no-preference)"
-                    />
-                    <source
-                      src="/assets/video/homeherovideo-mobile.mp4"
-                      type="video/mp4"
-                      media="(prefers-reduced-motion: no-preference)"
-                    />
-                    <!-- Fallback image for very old browsers -->
-                    <img
-                      src="/assets/hero/hero-hero_first_frame-jpg-768.webp"
-                      width="768"
-                      height="432"
-                      alt=""
-                    />
-                  </video>
+                  ></video>
                   <img
-                    class="home-hero-media__still"
+                    class="home-hero-media__poster"
                     src="/assets/hero/hero-hero_first_frame-jpg-768.webp"
                     srcset="
                       /assets/hero/hero-hero_first_frame-jpg-768.webp   768w,
@@ -340,36 +324,42 @@
                   />
                   <div class="home-hero-media__overlay"></div>
                   <div class="home-hero-media__content">
-                    <div class="home-hero-media__eyebrow">Our Passion:</div>
-                    <p class="home-hero-media__title">
-                      Pools lasting as long as memories you make.
-                    </p>
+                    <p class="home-hero-media__title">Picture a Saturday in your own backyard.</p>
                   </div>
                 </div>
               </section>
 
+              <div class="home-intro home-hero-lead">
+                <p class="home-intro__copy">
+                  Where would everyone gather after a swim? How much yard would you want to keep
+                  open? We start with questions like these. Then our in-house designer shows you how
+                  the pool and patio could fit your property in 3D, so you can talk through the
+                  choices before we build.
+                </p>
+                <div class="home-ctas">
+                  <a class="home-cta home-cta--primary" href="/contact/">Talk through your backyard</a>
+                </div>
+              </div>
+
               <section class="home-intro">
-                <h1 class="home-intro__title">
-                  Custom Gunite Pool Builders in St. Louis — Designed Around Your Backyard
-                </h1>
+                <h1 class="home-intro__title">Custom Gunite Pool Builders in St. Louis</h1>
 
                 <p class="home-intro__copy">
                   Hogan Pools is a family-owned custom gunite pool builder serving Ballwin, St.
                   Louis, and surrounding Missouri communities. Led by owner Anthony George, we
                   design and build residential swimming pools with a hands-on approach from initial
                   planning and excavation through construction, finishing, and startup.
-                </p>
-
-                <p class="home-intro__copy">
-                  Every Hogan Pools project is built around the homeowner's vision, combining
-                  thoughtful design, proven construction methods, quality materials, and clear
-                  communication throughout the entire pool-building process.
+                  See a completed <a class="content-link" href="/gallery/galleryitem11/">freeform pool in Ballwin</a>.
                 </p>
 
                 <ul class="home-intro__bullets">
                   <li>
                     <a href="/design/">Custom gunite pool designs</a> tailored to each homeowner's
                     backyard, lifestyle, and goals
+                  </li>
+                  <li>
+                    <a href="/styling/">Interior and exterior styling</a> to coordinate tile, coping,
+                    outdoor furniture, and décor with your home
                   </li>
                   <li>
                     Complete project management from pool design and excavation through construction
@@ -384,7 +374,6 @@
               </section>
 
               <div class="home-ctas">
-                <a class="home-cta home-cta--primary" href="/contact/">Contact Us</a>
                 <a class="home-cta home-cta--ghost" href="/gallery/">View Our Pool Gallery</a>
                 <a class="home-cta home-cta--ghost" href="/our-process/">See Our Process</a>
                 <a class="home-cta home-cta--ghost" href="/pool-replastering/">Pool Replastering</a>
@@ -450,8 +439,8 @@
                         <a class="footer__link footer__privacy" href="/privacy-policy/">
                           Privacy Policy
                         </a>
-                        <time datetime="2026-12-13">
-                          &nbsp;·&nbsp; Last updated December 13, 2026</time
+                        <time datetime="2026-12-28">
+                          &nbsp;·&nbsp; Last updated December 28, 2026</time
                         >
                       </div>
 
@@ -490,6 +479,6 @@
     </main>
 
     <!-- Load app as ES6 module -->
-    <script type="module" src="/js/app.js?v=29"></script>
+    <script type="module" src="/js/app.js?v=32"></script>
   </body>
 </html>

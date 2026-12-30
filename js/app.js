@@ -3,13 +3,13 @@ import {
   initBackgroundVideo,
   retryBackgroundVideoPlayback,
   startBackgroundVideo,
-} from "./background-video.js?v=5";
+} from "./background-video.js?v=6";
 import { initObfuscatedPhoneLinks } from "./obfuscated-phone-links.js";
 import { cleanupProcessPage, initProcessPage } from "./process-page.js?v=3";
 import {
   getNextRoute, getRouteDirection, getRouteFromHref, getRouteFromLocation,
   isStageArrow, loadRoute, routeToPath,
-} from "./router.js?v=21";
+} from "./router.js?v=22";
 
 const app = document.getElementById("app");
 const siteHeader = document.getElementById("site-header");
@@ -923,7 +923,7 @@ async function boot() {
   // Initial route load
   const initialRoute = getRouteFromLocation();
 
-  // index.html already contains the home route, so keep it (and its hero video download) as is.
+  // Reuse the homepage HTML so the initial hero poster does not reload.
   await renderRouteIntoCurrent(initialRoute, {
     useCurrentDocument: initialRoute === "home" && Boolean(app?.querySelector(".home-stack")),
   });
